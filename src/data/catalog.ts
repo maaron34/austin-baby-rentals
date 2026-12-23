@@ -74,7 +74,7 @@ export const groups: Section[] = [
 ['Bottle warmer',5,'bottle-warmer'],
 ['Instant Pot',5,'instant-pot']
 ]},
-{ name:'Toys, books & games',path:'toys-books-and-games',photo:4,items:[
+{ name:'Toys, books, and games',path:'toys-books-and-games',photo:4,items:[
 ['Montessori toy bin by age',12,'montessori-toy-bin-choose-your-age-group'],
 ['Baby toys for ages 0–1',8,'babytoys'],
 ['Toys',15,'toypackage'],
@@ -166,7 +166,7 @@ export const packages: Bundle[] = [
 {name:'Austin Backyard Package',price:28,slug:'austin-backyard-package',need:'play',photos:[5],details:'A water table, toys, four beach towels, a picnic mat, and a cooler.'},
 {name:'Grandma’s House Weekend Package',price:26,slug:'grandmas-house-weekend-package',need:'stay',photos:[3,1,4],details:'A Pack ’n Play, a high chair, a lightweight Maclaren stroller, and books.'},
 {name:'Car Seats for Two',price:22,slug:'car-seats-for-two',need:'safety',photos:[2,2],details:'Two convertible car seats. You install both seats.'},
-{name:'Full Sized Crib + Newton Upgrade',price:28,slug:'full-sized-crib-newton-upgrade',need:'sleep',details:'A full-size Dream On Me crib with a breathable Newton mattress and muslin sheets.'},
+{name:'Full Sized Crib + Newton Upgrade',price:28,slug:'full-sized-crib-newton-upgrade',need:'sleep',details:'A full-size Dream On Me crib with a Newton mattress and muslin sheets.'},
 {name:'Sleep Sound',price:28,slug:'sleep-sound',need:'sleep',details:'A portable folding crib, blackout curtains, and your choice of sound machine.'},
 {name:'SlumberPod + Graco Pack n Play',price:22,slug:'slumberpod-graco-pack-n-play',need:'sleep',details:'A SlumberPod and a Graco Pack ’n Play with linens. For healthy, full-term babies 4 months and older.'},
 {name:'Sleep Light',price:14,slug:'sleep-light-package',need:'sleep',details:'A Pack ’n Play, a sound machine, and a monitor.'},

@@ -286,7 +286,6 @@ footer .legal{margin-top:30px;padding-top:20px;border-top:1px solid #ffffff24;fo
 }
 @media(min-width:1750px){.scene{width:calc(50% + 620px)}}
 @media(prefers-reduced-motion:no-preference){
- html{scroll-behavior:smooth}
  @keyframes stroke-in{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
  .intro h1 svg{animation:stroke-in .55s .1s both ease-out}
  .obj{transition:transform .3s}

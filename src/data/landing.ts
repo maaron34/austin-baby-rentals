@@ -11,7 +11,7 @@ const DPS = 'https://www.dps.texas.gov/section/media-and-communications-office/t
 export const LANDINGS: Landing[] = [
 {
   slug:'car-seat-rental-austin', name:'Car seat rental', photo:2, category:'/carseats', cta:'See car seats on BabyQuip',
-  title:'Car Seat Rental in Austin, TX | Infant, Convertible & Booster',
+  title:'Car Seat Rental in Austin, TX | Infant, Convertible, and Booster',
   description:'Rent an infant, convertible, or booster car seat in Austin from $8 a day. Meet Teresa at your rental car or have it delivered to your hotel, Airbnb, or home.',
   h1:'Car seat rental in Austin',
   lede:'Rent a booster for $8 a day or an infant, convertible, or 3-in-1 seat from $11 a day. Arrange the handoff before your first drive, and install the seat yourself.',
@@ -51,7 +51,7 @@ export const LANDINGS: Landing[] = [
 },
 {
   slug:'crib-rental-austin', name:'Crib rental', photo:0, category:'/cribs-sleep', cta:'See cribs on BabyQuip',
-  title:'Crib Rental in Austin, TX | Cribs, Pack ’n Plays & Bassinets',
+  title:'Crib Rental in Austin, TX | Cribs, Pack ’n Plays, and Bassinets',
   description:'Rent a full-size crib, Pack ’n Play, travel crib, or bassinet in Austin from $10 a day. Get delivery to your hotel, Airbnb, or family home, or pick it up.',
   h1:'Crib and bassinet rental in Austin',
   lede:'Rent a Pack ’n Play or bassinet for $10 a day, or a full-size crib with a mattress and sheets for $20 a day. Teresa delivers to hotels, Airbnbs, and family homes.',
@@ -86,7 +86,7 @@ export const LANDINGS: Landing[] = [
 },
 {
   slug:'stroller-rental-austin', name:'Stroller rental', photo:1, category:'/strollers', cta:'See strollers on BabyQuip',
-  title:'Stroller Rental in Austin, TX | Umbrella, Jogging & Double',
+  title:'Stroller Rental in Austin, TX | Umbrella, Jogging, and Double',
   description:'Rent an umbrella, full-size, or double jogging stroller in Austin from $5 a day. Compare models for downtown, the lake trail, and festivals.',
   h1:'Stroller rental in Austin',
   lede:'Rent an umbrella stroller for $5 a day, a full-size stroller from $14 a day, or a BOB double jogger for $20 a day.',

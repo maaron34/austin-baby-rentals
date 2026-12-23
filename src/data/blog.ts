@@ -11,7 +11,7 @@ export interface BlogPost {
 const stay = (name: string, price: number) => [name, money(price), money(price*3), money(price*5), money(price*7)];
 const item = (label: string, slug: string) => stay(label, rental(slug)[1]);
 const pack = (slug: string) => stay(bundle(slug).name, bundle(slug).price);
-const COLUMNS = ['Rental','1 day','3 days','5 days','7 days'];
+const COLUMNS = ['Rental','A day','3 days','5 days','7 days'];
 
 export const BLOG_POSTS: BlogPost[] = [
 {
@@ -75,7 +75,7 @@ export const BLOG_POSTS: BlogPost[] = [
   seoTitle:'Visiting Grandchildren? How to Prepare Your Austin Home',
   description:'A short checklist for Austin grandparents: what to borrow, rent, or skip, how to set up each room, and what a weekend costs.',
   date:'2026-12-23', updated:'2026-12-23',
-  answer:'Start with a safe place to sleep, a seat for meals, and gates for the stairs. Rent the big items for the visit, so nothing has to live in your closet afterward.',
+  answer:'Start with a safe place to sleep, a seat for meals, and a plan for the stairs. Rent the big items for the visit, so nothing has to live in your closet afterward.',
   sections:[
     {heading:'Ask the parents first',blocks:[{points:['How old is each child, and what do they weigh?','Where does the baby sleep at home, and is the room dark?','Do they need a car seat in your car?','Is anyone climbing, potty training, or using a booster?']}]},
     {heading:'Room by room',blocks:[
@@ -160,15 +160,15 @@ export const BLOG_POSTS: BlogPost[] = [
   seoTitle:'Lake Travis With a Baby: Best Gear to Rent for a Lake House',
   description:'What to rent for a Lake Travis house with a baby or toddler: gates, shade, sleep, and car seats, plus what to ask your host.',
   date:'2026-12-23', updated:'2026-12-23',
-  answer:'For a lake house, put baby gates and a crib first, then add shade and a car seat. Many lake homes have stairs, decks, and water close to the door.',
+  answer:'For a lake house, start with a crib, a high chair, and gates for doorways, then add shade and a car seat. Many lake homes have stairs, decks, and water close to the door.',
   sections:[
     {heading:'Rent these first',blocks:[
       {packs:['babyproof-the-rental-package','eat-sleep-play','austin-backyard-package']},
       'Prices are the same as in Austin. Delivery depends on the address, so check it on BabyQuip before you book.']},
     {heading:'Ask your host',blocks:[
-      {points:['How many stairs are there between the parking spot, the bedrooms, and the water?','Is the pool or hot tub fenced, and does the gate latch?','How wide are the stair openings? You need this to choose a gate.','What is the gate code, and can a delivery van turn around?','Is there a level, shaded spot for a playpen or water table?']}]},
+      {points:['How many stairs are there between the parking spot, the bedrooms, and the water?','Is the pool or hot tub fenced, and does the gate latch?','How wide are the stair openings? A gate at the top of stairs has to screw into the wall, so ask whether one is installed.','What is the gate code, and can a delivery van turn around?','Is there a level, shaded spot for a playpen or water table?']}]},
     {heading:'Water safety',blocks:[
-      'A rented gate slows a toddler down, and it does not replace an adult.',
+      'Indoor baby gates are not pool barriers, and they do not replace an adult watching the water.',
       {points:['Choose one adult to watch the water, and swap every 15 minutes.','Bring a Coast Guard-approved life jacket that fits your child’s weight. Teresa’s shop does not list life jackets.','Keep doors to the deck and dock locked.']}]},
     {heading:'Naps at a bright house',blocks:[{items:['blackout-curtain','slumberpod-portable-privacy-pod','hatch-rest-sound-machine-night-light-and-time-to-rise','monitor']}]},
     {heading:'Getting there and around',blocks:[
@@ -219,11 +219,11 @@ export const BLOG_POSTS: BlogPost[] = [
   seoTitle:'What to Pack vs. Rent for an Austin Trip With a Baby',
   description:'An item-by-item list of what to pack, what to buy in Austin, and what to rent when you fly with a baby or toddler.',
   date:'2026-02-15', updated:'2026-12-23',
-  answer:'Pack anything your baby wears, eats, or falls asleep with. Rent the crib, the high chair, and any seat or stroller you do not need at the airport.',
+  answer:'Pack your baby’s clothes, feeding supplies, sleep sack, and pacifiers. Rent the crib, the high chair, and any seat or stroller you do not need at the airport.',
   sections:[
     {heading:'Pack, buy, or rent',blocks:[
       {table:{head:['Item','Best plan','Why'],rows:[
-        ['Sleep sack, pacifiers, and lovey','Pack','They have to be the right ones'],
+        ['Sleep sack and pacifiers','Pack','They have to be the right ones'],
         ['Formula and medicine','Pack in your carry-on','You cannot count on finding the same brand'],
         ['Diapers and wipes','Pack one day, then buy','Any Austin H-E-B or Target carries them'],
         ['Crib','Rent, from $10 a day','It is the bulkiest thing you own'],
@@ -235,7 +235,7 @@ export const BLOG_POSTS: BlogPost[] = [
     {heading:'Check the airline first',blocks:['Many airlines check a car seat and a stroller free. Look up your airline’s policy, then compare the rental with carrying them through two airports.']},
     {heading:'In your carry-on',blocks:[{points:['Diapers for the flight, plus several extra','Two changes of clothes for the baby and a shirt for you','Bottles, formula, or snacks for longer than you expect','Medicine, and a copy of any prescription','One new small toy']}]},
     {heading:'Plan the first two hours',blocks:[
-      {points:['Decide where your [car seat handoff](/blog/car-seat-rental-austin-airport) will be before you drive.','Have the crib set up before bedtime, or keep the first nap in the stroller.','Save the gate code and Teresa’s delivery window in your phone.']},
+      {points:['Decide where your [car seat handoff](/blog/car-seat-rental-austin-airport) will be before you drive.','Have a crib, bassinet, or playard ready before the first nap. If your baby falls asleep in a stroller or car seat, move them to a firm, flat bed on their back as soon as you can.','Save the gate code and Teresa’s delivery window in your phone.']},
       {quote:'amanda'}]},
     {heading:'One package for a light trip',blocks:[{packs:['fly-in-light-package','newborn-lite-package']}]},
   ],
@@ -266,7 +266,7 @@ export const BLOG_POSTS: BlogPost[] = [
 {
   slug:'acl-festival-with-kids-parent-guide',
   title:'ACL Fest 2027 with kids',
-  seoTitle:'ACL Fest 2027 With Kids: Tickets, Strollers & Where to Stay',
+  seoTitle:'ACL Fest 2027 With Kids: Tickets, Strollers, and Hotels',
   description:'ACL Fest 2027 dates, free tickets for young kids, the stroller size limit, and what to rent for a festival weekend in Austin.',
   date:'2026-02-10', updated:'2026-12-23',
   answer:'ACL Fest is October 1 to 3 and October 8 to 10, 2027, in Zilker Park. Children 8 and under get in free with a ticketed adult, with a limit of two per adult.',
@@ -288,7 +288,7 @@ export const BLOG_POSTS: BlogPost[] = [
 {
   slug:'austin-summer-baby-beat-the-heat',
   title:'Austin in summer with a baby',
-  seoTitle:'Austin Summer With a Baby: Indoor Fun, Pools & Shade',
+  seoTitle:'Austin Summer With a Baby: Indoor Fun, Pools, and Shade',
   description:'How to plan summer days in Austin with a baby or toddler: indoor stops, pool hours to check, and gear for shade and water play.',
   date:'2026-02-05', updated:'2026-12-23',
   answer:'Go outside before 10 a.m. and after dinner, and spend the middle of the day indoors. Check each pool’s page on the morning you go, because closures are common.',

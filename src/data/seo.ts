@@ -7,8 +7,8 @@ export interface PageMeta {
  title:string; description:string; canonical:string; ogType?:string; updated?:string
 }
 const pages:Record<string,[string,string]> = {
- '/':['Baby Gear Rentals in Austin, TX | Cribs, Strollers & Car Seats','Rent cribs, car seats, strollers, and high chairs in Austin from $5 a day. Teresa delivers to hotels, Airbnbs, and homes. Rated 5.0 on BabyQuip.'],
- '/gear':['Austin Baby Gear Rental Prices | Cribs, Strollers & More','Compare daily prices for 140 baby gear rentals in Austin, including cribs, Pack ’n Plays, strollers, high chairs, toys, and car seats.'],
+ '/':['Baby Gear Rentals in Austin, TX | Cribs, Strollers, and Car Seats','Rent cribs, car seats, strollers, and high chairs in Austin from $5 a day. Teresa delivers to hotels, Airbnbs, and homes. Rated 5.0 on BabyQuip.'],
+ '/gear':['Austin Baby Gear Rental Prices | Cribs, Strollers, and More','Compare daily prices for 140 baby gear rentals in Austin, including cribs, Pack ’n Plays, strollers, high chairs, toys, and car seats.'],
  '/packages':['Baby Gear Rental Packages in Austin | From $7 a Day','Compare 26 baby gear packages in Austin for hotels, Airbnbs, and grandparents’ homes. See what each one includes and what it costs for your stay.'],
  '/how-it-works':['How Baby Gear Rental Works in Austin | Delivery & FAQs','Reserve baby gear on BabyQuip for delivery to your Austin hotel, Airbnb, or home, or pick it up yourself. See costs, timing, and common questions.'],
  '/reviews':['Austin Baby Rentals Reviews | 5.0 on BabyQuip','Read reviews from families who rented cribs, car seats, and strollers from Teresa in Austin. Filter by hotels, Airbnbs, car seats, and more.'],

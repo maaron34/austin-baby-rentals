@@ -12,6 +12,7 @@ export default function Header(){
  const {pathname}=useLocation()
  useEffect(()=>{
   if(!open) return
+  header.current?.querySelector<HTMLElement>('#nav a')?.focus() // The links sit before the button in the page.
   function escape(e:KeyboardEvent){if(e.key==='Escape'){setOpen(false);toggle.current?.focus()}}
   function outside(e:Event){if(!header.current?.contains(e.target as Node))setOpen(false)}
   document.addEventListener('keydown',escape)
