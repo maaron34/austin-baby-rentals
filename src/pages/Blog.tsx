@@ -14,16 +14,10 @@ function formatDate(dateString: string): string {
 export default function Blog() {
   return (
     <>
-      <title>Austin Baby Rentals Blog | Family Travel Tips</title>
-      <meta
-        name="description"
-        content="Tips and guides for traveling to Austin with babies and toddlers. From SXSW to ACL, learn how to make your family trip easy with baby gear rental."
-      />
-
       {/* Hero */}
       <section className="bg-sage-light py-12 px-4">
         <div className="max-w-6xl mx-auto text-center">
-          <h1 className="text-3xl md:text-4xl font-bold text-text mb-3">Blog</h1>
+          <h1 className="text-3xl md:text-4xl font-bold text-text mb-3">Austin family travel tips</h1>
           <p className="text-text-light max-w-xl mx-auto">
             Austin family travel tips, gear guides, and insider advice from a local mom
             who has done it all with kids in tow.
@@ -36,7 +30,7 @@ export default function Blog() {
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {BLOG_POSTS.map((post) => (
-              <Link
+              <Link reloadDocument
                 key={post.slug}
                 to={`/blog/${post.slug}`}
                 className="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow no-underline group flex flex-col"
@@ -74,7 +68,7 @@ export default function Blog() {
 
                   {/* Read more */}
                   <span className="text-coral font-semibold text-sm group-hover:text-coral-dark transition-colors">
-                    Read more &rarr;
+                    Read more
                   </span>
                 </div>
               </Link>

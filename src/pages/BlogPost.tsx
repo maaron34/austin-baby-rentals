@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { Calendar, User, ArrowLeft, Tag } from 'lucide-react';
 import { getBlogPostBySlug } from '../data/blog';
+import { packages } from '../data/catalog';
 import { BOOKING_URL } from '../data/content';
 import { trackBookingClick } from '../utils/analytics';
 
@@ -28,7 +29,7 @@ export default function BlogPost() {
             <p className="text-text-light mb-8">
               We could not find the blog post you are looking for. It may have been moved or removed.
             </p>
-            <Link
+            <Link reloadDocument
               to="/blog"
               className="inline-flex items-center gap-2 text-coral font-semibold hover:text-coral-dark no-underline transition-colors"
             >
@@ -41,6 +42,8 @@ export default function BlogPost() {
     );
   }
 
+  const forLodging = ['best-airbnbs-austin-families-babies','crib-rental-austin-hotels-airbnbs'].includes(post.slug);
+  const recommended = packages.find(p=>p.slug==='eat-sleep-play')!;
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -59,11 +62,6 @@ export default function BlogPost() {
 
   return (
     <>
-      <title>{post.title} | Austin Baby Rentals Blog</title>
-      <meta name="description" content={post.description} />
-      <meta property="og:title" content={post.title} />
-      <meta property="og:description" content={post.description} />
-      <meta property="og:type" content="article" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -72,7 +70,7 @@ export default function BlogPost() {
       {/* Hero */}
       <section className="bg-sage-light py-12 px-4">
         <div className="max-w-3xl mx-auto">
-          <Link
+          <Link reloadDocument
             to="/blog"
             className="inline-flex items-center gap-1.5 text-sage-dark hover:text-coral text-sm font-medium no-underline transition-colors mb-6"
           >
@@ -122,6 +120,18 @@ export default function BlogPost() {
               ))}
             </div>
 
+            <aside className="bg-sage-light p-5 mb-8 rounded-xl">
+              <h2 className="text-xl font-bold mb-3">Plan your Austin rental</h2>
+              {forLodging && <div className="my-4">
+                <p className="mb-3">Need a crib, high chair and toys? {recommended.name} is ${recommended.price} a day with a three-day minimum, before fees and taxes.</p>
+                <a className="cta" href={BOOKING_URL+'/items/'+recommended.slug} target="_blank" rel="noopener" onClick={()=>trackBookingClick('package_article_'+post.slug)}>View package on BabyQuip</a>
+              </div>}
+              <div className="flex gap-4 flex-wrap">
+                <a className="under" href="/gear#cribs-sleep">Crib prices</a>
+                <a className="under" href="/gear#strollers">Strollers</a>
+                <a className="under" href="/packages">Compare packages</a>
+              </div>
+            </aside>
             {/* Sections */}
             {post.sections.map((section, i) => (
               <div key={i} className="mb-8">
@@ -139,16 +149,16 @@ export default function BlogPost() {
           <div className="mt-10 bg-sage-light rounded-xl p-8 text-center">
             <h3 className="text-xl font-bold mb-2">Planning Your Austin Trip?</h3>
             <p className="text-text-light mb-4">
-              Book your baby gear now and cross one thing off the list. We deliver to anywhere in Austin.
+              Check availability and delivery costs for your Austin address with Teresa A.
             </p>
             <a
               href={BOOKING_URL}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noopener"
               onClick={() => trackBookingClick(`blog_${post.slug}`)}
               className="inline-block bg-coral hover:bg-coral-dark text-white font-semibold px-6 py-3 rounded-full no-underline transition-colors"
             >
-              Book Your Gear
+              Book on BabyQuip
             </a>
           </div>
         </div>

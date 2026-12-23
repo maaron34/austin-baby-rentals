@@ -17,6 +17,35 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: 'crib-rental-austin-hotels-airbnbs',
+    title: 'Renting a crib in Austin for a hotel, Airbnb or family visit',
+    description: 'Compare crib and travel bed prices in Austin, plan hotel delivery and find out what to confirm with your host before you reserve.',
+    date: '2026-12-23',
+    author: 'Austin Baby Rentals',
+    tags: ['Crib rentals', 'Hotels', 'Visiting family'],
+    heroImage: '',
+    content: [
+      'A three-day crib rental in Austin can start at $30 for a Graco Pack ’n Play or $60 for a Dream On Me Quinn full-size crib in Teresa’s BabyQuip shop. These are rental subtotals. Enter your address and dates for fees, taxes and availability.',
+      'Before you reserve, ask your host two questions. What kind of crib can you guarantee for our stay? Who can accept a delivery before we get there? The answers can save you an extra rental or a long wait at bedtime.',
+    ],
+    sections: [
+      {heading:'Staying in a downtown hotel',paragraphs:[
+        'Ask whether “crib” means a full-size crib or a portable playard. If the hotel only confirms availability at check-in, decide whether you are comfortable waiting until then.',
+        'For a delivery, ask the front desk whether the guest must be present for room access. Give Teresa the hotel name, the name on the room and the check-in time. A bell desk that can hold a folded stroller may have different rules for a crib.',
+        'If checkout is at 11 a.m. and your pickup window runs later, agree on a handoff location in advance. Do the same if you move from a hotel to a family home mid-trip.'
+      ]},
+      {heading:'Choosing a bed for an Airbnb',paragraphs:[
+        'Ask for the bedroom dimensions and check the model’s footprint and manufacturer limits before booking. For a smaller guest room, compare the Guava Lotus and BabyBjörn travel cribs, each listed at $12 per day. For three days that comes to $36 before fees.',
+        'If the house has a gate, stairs or a detached guest suite, tell Teresa which entrance and room to use. Arrange access through the host rather than assuming setup will happen before check-in.'
+      ]},
+      {heading:'Hosting grandchildren for the weekend',paragraphs:[
+        'If the house already has a high chair and toys, a crib on its own may be enough. The Grandma’s House Weekend package adds a lightweight stroller, high chair and books to a Pack ’n Play for $26 a day, or $78 for three days.',
+        'For a full-size crib, the Sleep Tight package includes linens, a humidifier, a sound machine and a monitor for $32 a day. Eat, Sleep, Play pairs a full-size crib and linens with a high chair and toys for $40 a day.',
+        'Confirm the items and total on BabyQuip. If someone local can collect and return the gear, compare the self-pickup option with delivery before reserving.'
+      ]}
+    ]
+  },
+  {
     slug: 'sxsw-with-a-baby-austin-guide',
     title: 'SXSW with a Baby: Complete Austin Guide',
     description:
@@ -36,14 +65,14 @@ export const BLOG_POSTS: BlogPost[] = [
         paragraphs: [
           'Hotel rooms in downtown Austin during SXSW are expensive and often small. For families with babies, an Airbnb or vacation rental is usually the better call. You get more space, a kitchen for warming bottles and preparing snacks, and a separate sleeping area so you are not tiptoeing around a hotel room at 9 PM.',
           'The South Congress (SoCo) area is an excellent choice for families. It is close to the action but has a more relaxed vibe than downtown. Many of the vacation rentals in Bouldin Creek and Travis Heights are charming bungalows with yards, and you can walk to some of the best restaurants and shops in Austin.',
-          'If you prefer to be closer to the convention center, downtown hotels work well too. Just be sure to request a crib early. Hotel cribs are limited and often spoken for during SXSW. Better yet, rent a full-size crib from us and have it waiting in your room when you arrive. We coordinate directly with hotel front desks to make delivery seamless.',
+      'If you prefer a downtown hotel, ask about crib availability when reserving the room. Check the location of each SXSW event before you book your stay.',
         ],
       },
       {
         heading: 'What Gear to Rent for SXSW',
         paragraphs: [
           'SXSW means a lot of walking. You will want a lightweight, easy-to-fold stroller that can handle Austin sidewalks and navigate crowded venues. We carry several models that are perfect for festival life, and we deliver them right to your door.',
-          'A car seat is essential if you are flying in and plan to use rideshares or a rental car. We can deliver the car seat to your hotel or even to the airport rental car counter. No lugging a heavy seat through the terminal.',
+      'If you plan to rent a car seat, confirm the handoff before your first drive. You are responsible for installing the seat. BabyQuip providers can share instructions but cannot install it for you.',
           'For your accommodations, a crib or pack and play gives your baby a safe, familiar place to sleep. If you are staying at an Airbnb, a high chair is also a must since most vacation rentals do not include one. We offer gear packages that bundle everything together at a better price than renting items individually.',
         ],
       },
@@ -75,18 +104,17 @@ export const BLOG_POSTS: BlogPost[] = [
     tags: ['Airbnbs', 'Neighborhoods', 'Travel Tips'],
     heroImage: '',
     content: [
-      'Austin has become one of the top family vacation destinations in Texas, and for good reason. The food scene is incredible, the outdoor spaces are beautiful, and the culture is welcoming to families of all sizes. But when you are traveling with a baby, where you stay matters just as much as what you do.',
-      'Hotels can work, but they come with limitations: small rooms, limited kitchen access, and that familiar challenge of trying to put a baby to sleep while you sit silently in the dark at 7:30 PM. Airbnbs and vacation rentals solve most of these problems. You get space, privacy, a kitchen, and often a yard or patio.',
-      'The catch? Most Airbnbs are not set up for babies. You will rarely find a crib, high chair, or baby-proofed space waiting for you. That is where baby gear rental changes the game. We deliver everything you need directly to your Airbnb, set it all up, and pick it up when you leave. Any Airbnb in Austin becomes baby-ready in about 20 minutes.',
+      'For parks and morning walks, start with Zilker or Barton Hills. For a visit centered on grandparents, choose a rental near their home. For a downtown event, check your route at the hour you’ll actually travel.',
+      'Before you book, message the host about the bedroom layout, stairs, parking and delivery access. A “crib” in the amenities list may be a portable playard. Ask which model is provided, where it fits and whether it will be there for your entire stay.',
     ],
     sections: [
       {
         heading: 'Best Austin Neighborhoods for Family Airbnbs',
         paragraphs: [
-          'South Austin, including Zilker, Barton Hills, and Bouldin Creek, is our top recommendation for families. These neighborhoods are close to Barton Springs Pool, Zilker Park, and South Lamar\'s restaurant row. Many of the homes here are charming bungalows with big yards, and they tend to be more affordable than downtown options.',
-          'Westlake Hills and Rollingwood are perfect for families who want a quieter, more upscale experience. The homes are larger, the streets are peaceful, and you are still only 10 to 15 minutes from downtown. Many families visiting grandparents in these neighborhoods rent baby gear from us so they do not have to pack everything.',
-          'Tarrytown and Clarksville offer the best of both worlds. You are walkable to downtown and Lady Bird Lake but in a beautiful residential area with tree-lined streets. These neighborhoods are popular for higher-end vacation rentals and family reunions.',
-          'East Austin is great for families who want a more local, creative vibe. The food scene is fantastic, with many breweries and restaurants offering kid-friendly patios. Vacation rental options range from modern condos to renovated bungalows.',
+          'Zilker and Barton Hills work well if you want to spend mornings at the park and return for a nap. Look at the actual walking route, including the hills and crossings. A pin near the park does not guarantee a short stroller walk.',
+          'West Lake Hills and Rollingwood are worth a look if you have family west of downtown. Check for a steep driveway, a gated entry or stairs between the parking space and guest room.',
+          'In Tarrytown and Clarksville, ask about off-street parking and whether the guest cottage has its own entrance. If you plan to walk to coffee or breakfast, check the sidewalks along your route.',
+          'East Austin includes both individual homes and apartment buildings. For a condo, ask whether gear can be left at reception or whether you need to meet Teresa at the entrance.',
         ],
       },
       {
@@ -99,19 +127,17 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
       },
       {
-        heading: 'How Baby Gear Rental Makes Any Airbnb Baby-Ready',
+        heading: 'A message to send your Airbnb host',
         paragraphs: [
-          'The biggest advantage of renting baby gear is flexibility. You are not limited to Airbnbs that advertise as "family-friendly." Any listing in Austin becomes a perfect family setup when we deliver a crib, high chair, stroller, and whatever else you need.',
-          'We deliver directly to your Airbnb before you arrive. We coordinate with hosts and property managers regularly, so the process is smooth. When you walk in, everything is set up and ready to go. Cribs are assembled, car seats are out of the box, and high chairs are wiped down and waiting.',
-          'When your trip is over, just leave everything in the unit. We come pick it up and handle the breakdown. No packing, no disassembly, no trying to fit a pack and play back into that impossibly small bag it came in.',
+          '“We’re traveling with a baby. Is the crib in the listing full-size or a portable playard? Is there a high chair? If we rent gear, can you accept a delivery before check-in? Where should we arrange pickup if we leave early?”',
+          'If the host can’t accept deliveries, choose a time after you arrive or arrange local pickup. Share the agreed arrangements with Teresa in BabyQuip, including the guest name and the best entrance.',
         ],
       },
       {
-        heading: 'Booking Tips for Families',
+        heading: 'What to rent for three days',
         paragraphs: [
-          'Book your Airbnb early if you are visiting during a major event like SXSW, ACL, or F1 weekend. The best family-friendly listings go fast, and prices climb as the event approaches.',
-          'Message the host before booking to confirm they are comfortable with baby gear delivery. Most hosts are fine with it, and many appreciate that their guests are proactive about setting up safely for kids. We can also communicate directly with hosts on your behalf.',
-          'Consider booking a few extra days at the beginning or end of your trip. Austin is a city worth exploring slowly, and having a relaxed schedule with a baby makes the whole experience better. Plus, our rental rates are very reasonable for multi-day bookings.',
+          'If you only need a bed, a $10-a-day Pack ’n Play comes to $30, and a $20-a-day full-size crib comes to $60. The Eat, Sleep, Play package includes a full-size crib with linens, a high chair and toys for $120 over three days.',
+          'Those examples exclude fees and taxes. Confirm the total for your dates in Teresa’s shop. For a rental car seat, plan the handoff before your first drive and allow time to install it yourself.',
         ],
       },
     ],
@@ -135,26 +161,26 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: 'What to Rent in Austin (Skip the Checked Bags)',
         paragraphs: [
           'Cribs and pack and plays are the number one item to rent. A full-size crib weighs 40 to 50 pounds and will not fit in any suitcase. Even a pack and play is bulky and awkward to carry through an airport. We deliver cribs directly to your hotel or Airbnb, fully assembled and made up with clean sheets. Your baby gets a safe, comfortable sleep setup without you lifting a finger.',
-          'Car seats are a close second. If you are flying in and renting a car or using rideshares, renting a car seat locally saves you from gate-checking a heavy, awkward piece of equipment. Airlines are not exactly gentle with gate-checked car seats either. We deliver to your rental car counter, hotel, or wherever you need it.',
+      'Plan for the ride from the airport. If you need a rental car seat, arrange a handoff before you drive. You install the seat yourself. A delivery to your hotel later that day will not cover that first trip.',
           'Strollers are essential for exploring Austin. South Congress, Zilker Park, the Domain, Lady Bird Lake trail, all of these are best experienced on foot with a good stroller. But strollers are bulky and prone to damage during air travel. Rent one from us and pick the model that suits your needs instead of hauling yours across the country.',
-          'High chairs, baby monitors, safety gates, and outdoor gear like beach tents and baby pools are all items you should rent rather than pack. These things take up valuable suitcase space and are inexpensive to rent for a few days.',
+      'Check with your host about high chairs, monitors and outdoor gear before you pack. For backyard time you can rent a shade shelter, picnic mat or water table.',
         ],
       },
       {
         heading: 'What to Pack (The Stuff Only You Can Bring)',
         paragraphs: [
-          'Your baby\'s comfort items are irreplaceable. Their favorite blanket, lovey, or stuffed animal should absolutely come with you. No rental can replace the thing that helps your baby feel safe and fall asleep in an unfamiliar place.',
+      'Bring familiar books or toys for playtime. For bedtime, pack the pajamas and sleep sack your baby normally uses.',
           'Bring enough diapers and wipes for the first day, plus a small backup supply. You can buy more at any H-E-B or Target in Austin, but having a stash for the flight and arrival takes the pressure off. Formula and any specialty baby food should come with you as well.',
-          'Pack medications, sunscreen, and any health essentials. A small first-aid kit with infant Tylenol, gas drops, and any prescription medications is a must. Austin pharmacies carry everything, but you do not want to be searching for a CVS at midnight with a feverish baby.',
+      'Bring any prescription medicines and supplies your family needs. Keep essentials accessible on travel days.',
           'For clothes, pack light and plan to do a load of laundry mid-trip. Austin is casual. Your baby does not need a different outfit for every meal. Bring a few mix-and-match pieces, some layers for air conditioning, and one warm outfit in case of a cooler evening. Most Airbnbs have washers and dryers.',
         ],
       },
       {
         heading: 'The Math: Airline Fees vs. Rental Costs',
         paragraphs: [
-          'Let us talk numbers. Most airlines charge $30 to $35 per checked bag each way. A car seat and stroller together count as two items, and if they are oversize you might pay even more. That is $60 to $70 in checked bag fees alone, round trip, just for baby gear.',
-          'Factor in the risk of damage during transit. We have had families tell us their car seat arrived with a cracked shell, their stroller with a bent frame. Replacing a car seat after a flight is expensive and stressful, especially if you need it immediately at your destination.',
-          'Renting gear in Austin typically costs less than the combined checked bag fees, and you get the convenience of delivery, setup, and pickup. No dragging heavy items through the airport, no praying the gate agent has room in the cargo hold, no waiting at the oversized baggage carousel. You walk off the plane with just your carry-on and your baby, and everything you need is already waiting at your accommodation.',
+      'Check the policy for your airline and ticket. Car seats and strollers may travel free, so compare the actual cost of checking your gear with the rental total.',
+      'For example, a $10-a-day playard for three days is $30 before taxes and fees. The same stay with a $20-a-day full-size crib starts at $60. Delivery, timing and any upgrades can change the total.',
+      'If you need a stroller between flights, bringing your own may make sense. If your parents have limited storage, a rental high chair can spare them a purchase for just one visit.',
         ],
       },
       {
@@ -162,7 +188,7 @@ export const BLOG_POSTS: BlogPost[] = [
         paragraphs: [
           'In your carry-on: diapers for the flight plus extras, wipes, a change of clothes for baby (and for you, because blowouts happen at 30,000 feet), bottles and formula or snacks, a favorite toy or book, pacifiers, and a lightweight blanket for the plane.',
           'In your checked bag: three to four days of baby clothes, sleepwear, swim gear if it is summer, sunscreen, medications, a hat, baby-safe insect repellent, and a small supply of any specialty baby products you use.',
-          'Leave at home (rent instead): crib or pack and play, car seat, stroller, high chair, baby monitor, safety gates, outdoor play gear, and any other bulky items. We have all of it, it is clean and safety-checked, and we will have it set up before you arrive.',
+      'Before you leave, confirm your reservation dates, pickup or delivery window and the name of whoever will receive the gear.',
         ],
       },
     ],
@@ -187,7 +213,7 @@ export const BLOG_POSTS: BlogPost[] = [
         paragraphs: [
           'ACL features a dedicated kids area called Austin Kiddie Limits, and it is legitimately good. This is not a roped-off corner with a few coloring books. It is a full-scale kids zone with live music performances, interactive art projects, face painting, games, and hands-on activities designed for children of all ages.',
           'The Kiddie Limits area is located in a shaded section of the park, which matters a lot during those warm October afternoons. There are usually food vendors nearby with kid-friendly options, and the vibe is relaxed and welcoming. You will see plenty of other parents with babies and toddlers.',
-          'Kiddie Limits is included with your ACL ticket. There is no extra charge, and kids under 10 get in free to the festival. That makes ACL one of the best-value family outings in Austin for the quality of entertainment you get.',
+      'Check the current festival policies for child admission, wristbands and age limits before buying tickets.',
         ],
       },
       {
@@ -240,34 +266,29 @@ export const BLOG_POSTS: BlogPost[] = [
           'The Thinkery is Austin\'s children\'s museum, and it is a lifesaver on hot days. Located in the Mueller development on the east side, the Thinkery has hands-on exhibits designed for babies through elementary-age kids. The outdoor water play area is shaded and perfect for toddlers, and the indoor spaces are air-conditioned and engaging.',
           'The Austin Central Library downtown is a stunning building with a dedicated children\'s floor. It is free, it is cool, and there are regular story time sessions for babies and toddlers. The rooftop garden is also worth a visit if you go early in the morning before the heat builds.',
           'H-E-B grocery stores might not sound like an activity, but hear us out. The large H-E-B locations in Austin are practically community centers. They are air-conditioned, have wide aisles perfect for stroller cruising, and many have in-store cafes where you can grab lunch. Plus, you can stock up on baby supplies.',
-          'The HOPE Outdoor Gallery may have moved to Carson Creek, but Austin still has plenty of indoor gallery spaces. The Blanton Museum of Art on the UT campus has free admission on Thursdays, and the Contemporary Austin at the Jones Center downtown is a cool, quiet escape from the heat.',
+          'Check museum schedules, reservation requirements and current admission prices before you go.',
         ],
       },
       {
         heading: 'Best Splash Pads and Pools for Babies',
         paragraphs: [
           'Austin has some of the best splash pads and wading pools in Texas, and most of them are free. Liz Carpenter Fountain at Butler Park downtown is a favorite for babies. The water jets are gentle, there is shade nearby, and it is right next to a great playground.',
-          'Barton Springs Pool is an Austin institution. The 68-degree spring-fed pool is refreshing even on the hottest days. For babies, the shallow end and the free "splash area" downstream of the pool are perfect. The water is cold, so bring a warm towel for after.',
+      'If you are planning a trip to Barton Springs Pool, check the city’s current hours, admission rules and closure notices. Pack towels and a dry change of clothes.',
           'Deep Eddy Pool in Tarrytown has a dedicated wading pool for small children. It is spring-fed, the water is clean, and the historic bathhouse adds to the charm. It gets busy on weekends, so visit on a weekday morning for the best experience.',
-          'Many Austin parks have free splash pads that run during summer months. Ramsay Park in Rosedale, Mary Moore Searight in South Austin, and Bartholomew Park in East Austin all have excellent splash pad setups for little ones. Check the city of Austin parks website for schedules and hours.',
+          'For splash pad locations and seasonal schedules, check the City of Austin aquatics listings before leaving home.',
         ],
       },
       {
         heading: 'Summer Gear Rental Recommendations',
         paragraphs: [
-          'Summer in Austin calls for some specific gear. A baby pool is a great addition to your Airbnb backyard. We rent baby-sized pools that are perfect for cooling off without going to a public pool. Fill it up in the morning, let the sun warm the water slightly, and you have a private splash zone.',
-          'A pop-up sun tent or shade canopy is essential for any outdoor time. Whether you are at Zilker Park, a splash pad, or just hanging out on a patio, having dedicated shade for your baby is critical. Austin UV is strong, and even with sunscreen, shade is the best protection.',
-          'If you are spending time outdoors, a clip-on fan for the stroller makes a real difference. We include them with some of our stroller rentals during summer months. Combined with a stroller sun shade, it keeps the air moving and prevents your baby from overheating.',
-          'For sleep, make sure your accommodation has good air conditioning. Most places in Austin do, but older homes and some Airbnbs might have window units that struggle during a heat wave. A white noise machine, which we include in many of our rental packages, helps drown out AC noise and keeps baby sleeping through the night.',
+          'For an Airbnb with a yard, ask the host about hose access. The Austin Backyard Package includes a water table, outdoor and water toys, a picnic mat, towels and a cooler.',
+          'For a shorter outing, check the listings for a pop-up shade shelter, stroller fan or wagon. Confirm venue rules before taking gear to a festival or pool.',
         ],
       },
       {
         heading: 'Summer Schedule Tips for Families',
         paragraphs: [
-          'The Austin parent secret to summer is all about timing. Plan outdoor activities before 10 AM or after 6 PM. The mornings are beautiful, usually in the 70s and 80s, and the evenings cool down enough for a pleasant walk or outdoor dinner.',
-          'Use the hot hours from noon to 4 PM for indoor activities, naps, or pool time. This is when the heat is most intense and potentially dangerous for babies. Stay hydrated, keep your baby in the shade, and do not push it.',
-          'Austin restaurants with shaded patios are your friend. The city has a massive outdoor dining culture, and many places have misters, fans, and shade structures that make patio dining comfortable even in summer. Just avoid the unshaded patios during peak afternoon heat.',
-          'If you are here for a week or more, pace yourself. You do not need to fill every day with activities. Some of the best summer memories are lazy mornings with coffee on the patio while your baby plays in a shaded area, followed by a splash pad visit and an early dinner at a taco spot. Austin rewards a slow pace, especially in summer.',
+          'Check the forecast before heading out and keep an indoor alternative in mind. A library visit or a quiet afternoon with a rented toy bin can work well when plans change.',
         ],
       },
     ],

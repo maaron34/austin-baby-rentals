@@ -1,83 +1,26 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Baby gear rental and delivery in Austin, TX. Cribs, car seats, strollers and more delivered to your hotel or Airbnb. 5-star rated, 371+ rentals." />
-
-    <!-- Open Graph (fallback for crawlers that don't execute JS) -->
-    <meta property="og:title" content="Austin Baby Rentals | Baby Gear Delivered to Your Door" />
-    <meta property="og:description" content="Baby gear rental and delivery in Austin, TX. Cribs, car seats, strollers and more delivered to your hotel or Airbnb. 5-star rated, 371+ rentals." />
-    <meta property="og:image" content="https://austinbabyrentals.com/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:url" content="https://austinbabyrentals.com" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Austin Baby Rentals" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Austin Baby Rentals | Baby Gear Delivered to Your Door" />
-    <meta name="twitter:description" content="Baby gear rental and delivery in Austin, TX. Cribs, car seats, strollers and more delivered to your hotel or Airbnb." />
-    <meta name="twitter:image" content="https://austinbabyrentals.com/og-image.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <title>Austin Baby Rentals | Baby Gear Delivered to Your Door</title>
-
-    <!-- Google Analytics 4 - Replace G-7MW743NCDF with your Measurement ID -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7MW743NCDF"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-7MW743NCDF');
-    </script>
-
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "name": "Austin Baby Rentals",
-      "description": "Baby gear rental and delivery in Austin, TX. Cribs, car seats, strollers and more delivered to your hotel, Airbnb, or vacation rental.",
-      "url": "https://austinbabyrentals.com",
-      "telephone": "+1-310-880-5696",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Austin",
-        "addressRegion": "TX",
-        "addressCountry": "US"
-      },
-      "areaServed": [
-        "Austin, TX", "Downtown Austin, TX", "Westlake Hills, TX", "Tarrytown, TX",
-        "Clarksville, TX", "Pemberton Heights, TX", "Rollingwood, TX", "Barton Creek, TX",
-        "Barton Hills, TX", "Zilker, TX", "Bouldin Creek, TX", "Travis Heights, TX",
-        "South Congress, TX", "South Austin, TX", "Southwest Austin, TX", "Circle C, TX",
-        "Oak Hill, TX", "East Austin, TX", "Bee Cave, TX", "Manchaca, TX", "Buda, TX"
-      ],
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "5.0",
-        "reviewCount": "67",
-        "bestRating": "5"
-      },
-      "priceRange": "$$",
-      "openingHours": "Mo-Su 08:00-20:00",
-      "hasOfferCatalog": {
-        "@type": "OfferCatalog",
-        "name": "Baby Gear Rentals",
-        "itemListElement": [
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Crib Rental"}},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Car Seat Rental"}},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Stroller Rental"}},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "High Chair Rental"}},
-          {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Baby Gear Package"}}
-        ]
-      }
-    }
-    </script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<!--page-meta-->
+<script>
+if (location.hostname === 'austinbabyrentals.com' || location.hostname === 'www.austinbabyrentals.com') {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){window.dataLayer.push(arguments)};
+  window.gtag('js', new Date());
+  window.gtag('config', 'G-7MW743NCDF');
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-7MW743NCDF';
+  document.head.appendChild(tag);
+}
+</script>
+</head>
+<body>
+<div id="root"></div>
+<script type="module" src="/src/main.tsx"></script>
+</body>
 </html>

@@ -24,7 +24,7 @@ export default function HowItWorks() {
         <div className="max-w-6xl mx-auto text-center">
           <h1 className="text-3xl md:text-4xl font-bold text-text mb-3">How It Works</h1>
           <p className="text-text-light max-w-xl mx-auto">
-            Three simple steps. You book, we deliver, you enjoy your trip. Zero hassle.
+            Reserve with Teresa A. on BabyQuip for delivery in Austin or local pickup and return.
           </p>
         </div>
       </section>
@@ -51,14 +51,16 @@ export default function HowItWorks() {
           </div>
 
           <div className="text-center mt-12">
+            <p className="mb-5">“The convenience of her dropping off and picking up made the whole process seamless.”<br/>
+            Shannon · <a className="under" href="/reviews">BabyQuip reviews</a></p>
             <a
               href={BOOKING_URL}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noopener"
               onClick={() => trackBookingClick('how_it_works_cta')}
               className="inline-block bg-coral hover:bg-coral-dark text-white font-semibold px-8 py-3.5 rounded-full text-lg no-underline transition-colors"
             >
-              Book Your Gear Now
+              Book on BabyQuip
             </a>
           </div>
         </div>
@@ -71,7 +73,7 @@ export default function HowItWorks() {
       />
 
       {/* FAQ */}
-      <section className="bg-warm-gray py-16 px-4">
+      <section id="faq" className="bg-warm-gray py-16 px-4">
         <div className="max-w-3xl mx-auto">
           <h2 className="text-3xl font-bold text-center mb-10">Frequently Asked Questions</h2>
           <div className="space-y-4">
@@ -82,7 +84,7 @@ export default function HowItWorks() {
               >
                 <summary className="p-5 cursor-pointer font-semibold text-text list-none flex justify-between items-center">
                   {faq.question}
-                  <span className="text-text-light group-open:rotate-180 transition-transform">&#9662;</span>
+
                 </summary>
                 <div className="px-5 pb-5 text-text-light leading-relaxed">
                   {faq.answer}

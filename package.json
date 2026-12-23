@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && tsx scripts/generate-sitemap.ts",
+    "build": "tsc -b && vite build && node scripts/render.mjs",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node scripts/verify.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.575.0",

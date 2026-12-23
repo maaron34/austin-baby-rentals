@@ -2,7 +2,7 @@ import { useParams, Link } from 'react-router-dom';
 import { MapPin, CheckCircle } from 'lucide-react';
 import { BOOKING_URL } from '../data/content';
 import { getNeighborhoodBySlug } from '../data/neighborhoods';
-import { OG_DEFAULTS } from '../data/seo';
+
 import { trackBookingClick } from '../utils/analytics';
 
 export default function NeighborhoodPage() {
@@ -16,7 +16,7 @@ export default function NeighborhoodPage() {
         <p className="text-text-light mb-6">
           We couldn't find that neighborhood page.
         </p>
-        <Link
+        <Link reloadDocument
           to="/austin-guide"
           className="text-coral font-semibold hover:text-coral-dark no-underline"
         >
@@ -26,43 +26,8 @@ export default function NeighborhoodPage() {
     );
   }
 
-  const canonical = `https://austinbabyrentals.com/${neighborhood.slug}`;
-
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    name: 'Austin Baby Rentals',
-    description: neighborhood.description,
-    url: canonical,
-    areaServed: {
-      '@type': 'Place',
-      name: `${neighborhood.name}, Austin, TX`,
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '5.0',
-      reviewCount: '67',
-      bestRating: '5',
-    },
-    priceRange: '$$',
-    openingHours: 'Mo-Su 08:00-20:00',
-  };
-
   return (
     <>
-      <title>{neighborhood.title}</title>
-      <meta name="description" content={neighborhood.description} />
-      <link rel="canonical" href={canonical} />
-      <meta property="og:title" content={neighborhood.title} />
-      <meta property="og:description" content={neighborhood.description} />
-      <meta property="og:url" content={canonical} />
-      <meta property="og:type" content="website" />
-      <meta property="og:image" content={OG_DEFAULTS.image} />
-      <meta property="og:site_name" content={OG_DEFAULTS.siteName} />
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={neighborhood.title} />
-      <meta name="twitter:description" content={neighborhood.description} />
-
       {/* Hero */}
       <section className="bg-sage-light py-12 px-4">
         <div className="max-w-6xl mx-auto text-center">
@@ -90,6 +55,8 @@ export default function NeighborhoodPage() {
             ))}
           </article>
 
+          <a className="under" href="/gear">Compare gear and daily rates</a>
+          <span> · </span><a className="under" href="/packages">See rental packages</a>
           {/* Highlights */}
           <div className="bg-warm-gray rounded-xl p-6 mt-8 mb-8">
             <h2 className="text-xl font-bold text-text mb-4">
@@ -132,36 +99,31 @@ export default function NeighborhoodPage() {
             </h3>
             <p className="text-text-light mb-4">
               We deliver cribs, car seats, strollers and more right to your door
-              in {neighborhood.name}. Book in under 5 minutes.
+              in {neighborhood.name}. Check your address and dates on BabyQuip.
             </p>
             <a
               href={BOOKING_URL}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noopener"
               onClick={() => trackBookingClick(`neighborhood_${neighborhood.slug}`)}
               className="inline-block bg-coral hover:bg-coral-dark text-white font-semibold px-6 py-3 rounded-full no-underline transition-colors"
             >
-              Book Your Gear
+              Book on BabyQuip
             </a>
           </div>
 
           {/* Internal links */}
           <div className="mt-10 text-center">
-            <Link
+            <Link reloadDocument
               to="/austin-guide"
               className="text-coral font-semibold hover:text-coral-dark no-underline"
             >
-              &larr; Back to Austin Family Guide
+              Back to Austin Family Guide
             </Link>
           </div>
         </div>
       </section>
 
-      {/* JSON-LD */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
     </>
   );
 }

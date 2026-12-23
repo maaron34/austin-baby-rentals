@@ -16,7 +16,7 @@ export default function SEO({ title, description, canonical, ogType, ogImage }: 
   const t = title ?? defaults.title;
   const d = description ?? defaults.description;
   const c = canonical ?? defaults.canonical;
-  const type = ogType ?? OG_DEFAULTS.type;
+  const type = ogType ?? defaults.ogType ?? OG_DEFAULTS.type;
   const image = ogImage ?? OG_DEFAULTS.image;
 
   return (

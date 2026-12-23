@@ -1,146 +1,39 @@
-export const BOOKING_URL = 'https://www.babyquip.com/teresa594';
-export const PHONE = '(512) 555-0199'; // Teresa to update with real number
-export const EMAIL = 'teresa@austinbabyrentals.com'; // Teresa to update
+export { SHOP as BOOKING_URL, STATS } from './catalog';
 
-export const STATS = {
-  reservations: '371+',
-  items: '118',
-  rating: '5.0',
-  reviews: '67',
-};
-
-export const GEAR_CATEGORIES = [
-  {
-    name: 'Cribs & Sleep',
-    description: 'Full-size cribs, pack and plays, bassinets, and cozy sleep setups.',
-    icon: 'Moon',
-    items: ['Full-size cribs', 'Pack and Play', 'Bassinets', 'Crib sheets & blankets', 'Sound machines'],
-  },
-  {
-    name: 'Strollers & Wagons',
-    description: 'Lightweight strollers, joggers, double strollers, and wagons for every adventure.',
-    icon: 'Baby',
-    items: ['Lightweight strollers', 'Jogging strollers', 'Double strollers', 'Wagons'],
-  },
-  {
-    name: 'Car Seats',
-    description: 'Infant carriers, convertible seats, and boosters -- all safety-checked.',
-    icon: 'Car',
-    items: ['Infant car seats', 'Convertible car seats', 'Booster seats', 'Car seat bases'],
-  },
-  {
-    name: 'High Chairs & Mealtime',
-    description: 'High chairs, booster seats, and everything for stress-free mealtimes.',
-    icon: 'UtensilsCrossed',
-    items: ['Full-size high chairs', 'Portable boosters', 'Travel high chairs'],
-  },
-  {
-    name: 'Beach & Outdoor',
-    description: 'Beach tents, baby pools, outdoor play gear for Austin sunshine.',
-    icon: 'Sun',
-    items: ['Beach tents', 'Baby pools', 'Outdoor play mats', 'Sun shades'],
-  },
-  {
-    name: 'Toys & Entertainment',
-    description: 'Age-appropriate toys, activity centers, and books to keep little ones happy.',
-    icon: 'Blocks',
-    items: ['Activity centers', 'Bouncers', 'Toys & books', 'Baby swings'],
-  },
-  {
-    name: 'Safety & Health',
-    description: 'Baby monitors, gates, outlet covers, and everything to childproof your space.',
-    icon: 'ShieldCheck',
-    items: ['Baby monitors', 'Safety gates', 'Outlet covers', 'Baby-proofing kits'],
-  },
-  {
-    name: 'Packages',
-    description: 'Bundled gear packages for the best value. Everything you need in one booking.',
-    icon: 'Package',
-    items: ['Newborn package', 'Toddler package', 'Beach day bundle', 'Custom packages'],
-  },
-];
-
+// Keep feedback attributable. The BabyQuip total is not a Google rating.
 export const REVIEWS = [
-  {
-    name: 'Shannon',
-    date: 'February 2026',
-    text: 'My sister-in-law and kids were visiting this weekend and renting from Teresa made things so much easier. We had everything we needed for the kids. The convenience of her dropping off and picking up made the whole process seamless. Teresa\'s items were clean and in great shape.',
-    rating: 5,
-  },
-  {
-    name: 'Jasmine',
-    date: 'February 2026',
-    text: 'Teresa was wonderful to work with. Communication was very easy and responsive. She delivered the bassinet straight to our hotel earlier than we requested. The bassinet was clean, comfortable and easy to put together. Our baby slept like a dream and it made traveling with her for the first time so easy.',
-    rating: 5,
-  },
-  {
-    name: 'Recent Guest',
-    date: 'February 2026',
-    text: 'Teresa was excellent to work with! Super responsive and helpful. Would definitely rent from her again!',
-    rating: 5,
-  },
-  {
-    name: 'Verified Renter',
-    date: 'January 2026',
-    text: 'Made our family trip to Austin so much easier. Clean equipment, on-time delivery, and Teresa was incredibly flexible with our schedule changes. Highly recommend!',
-    rating: 5,
-  },
-  {
-    name: 'Verified Renter',
-    date: 'January 2026',
-    text: 'We visit Austin every few months and Teresa is our go-to for baby gear. Always reliable, always clean, always friendly. It feels like having a friend in Austin who has everything you need.',
-    rating: 5,
-  },
+  {name:'BabyQuip customer',date:'November 2, 2026',topic:'Car seat questions',text:'she went above and beyond to accommodate me.'},
+  {name:'Jasmine',date:'February 2026',topic:'Hotel delivery',text:'She delivered the bassinet straight to our hotel earlier than we requested. The bassinet was clean, comfortable and easy to put together.'},
+  {name:'Shannon',date:'February 2026',topic:'Visiting family',text:'The convenience of her dropping off and picking up made the whole process seamless. Teresa’s items were clean and in great shape.'},
+  {name:'BabyQuip customer',date:'October 28, 2026',topic:'Flexible pickup',text:'Teresa was so easy to work with'},
+  {name:'Gregory',date:'October 27, 2026',topic:'Service',text:'Phenomenal Service and greatly appreciate everything!!'},
+  {name:'BabyQuip customer',date:'February 2026',topic:'Quick responses',text:'Teresa was excellent to work with! Super responsive and helpful. Would definitely rent from her again!'},
 ];
-
+export const GOOGLE_PROFILE='https://share.google/ijzpheMxNTn68j52e';
 export const HOW_IT_WORKS_STEPS = [
-  {
-    step: 1,
-    title: 'Browse & Book Online',
-    description: 'Pick the gear you need from our inventory of 118+ items. Choose your delivery date and location. Booking takes less than 5 minutes.',
-    icon: 'Search',
-  },
-  {
-    step: 2,
-    title: 'We Deliver & Set Up',
-    description: 'We bring everything to your hotel, Airbnb, or vacation rental and set it all up. Cribs assembled, car seats installed -- ready when you arrive.',
-    icon: 'Truck',
-  },
-  {
-    step: 3,
-    title: 'We Pick Up When You Leave',
-    description: 'When your trip is over, just leave the gear in your room. We come pick everything up. Zero hassle, zero cleanup.',
-    icon: 'CheckCircle',
-  },
+{step:1,title:'Choose your gear',description:'Pick your gear in Teresa A.’s BabyQuip shop. Enter your dates and Austin address to see availability, delivery fees and your total before you book.'},
+{step:2,title:'Arrange delivery or pickup',description:'Have Teresa bring the gear to a hotel, vacation rental or family home, or choose local pickup. If you rent a car seat, you’ll install it yourself.'},
+{step:3,title:'Return the gear',description:'Have the gear ready at the agreed pickup time. If you chose self-pickup, return it to Teresa at your scheduled time and location.'},
 ];
-
 export const FAQ_ITEMS = [
   {
-    question: 'How far in advance should I book?',
-    answer: 'We recommend booking at least a week ahead, especially during busy seasons (SXSW, ACL, F1, holidays). But we often accommodate last-minute and same-day requests -- just reach out!',
+    "question": "Can you deliver a crib to my Austin hotel or Airbnb?",
+    "answer": "Yes. Enter the address and your dates in Teresa’s BabyQuip shop to check the delivery window and fee. If you’re staying at a hotel, ask the front desk how it handles deliveries before check-in."
   },
   {
-    question: 'Where do you deliver?',
-    answer: 'We deliver throughout Austin including Downtown, Westlake Hills, Tarrytown, Clarksville, Pemberton Heights, Rollingwood, Barton Creek, Barton Hills, Zilker, Bouldin Creek, Travis Heights, South Congress, South Lamar, South Austin, Southwest Austin, Circle C, Oak Hill, Shady Hollow, Sunset Valley, East Austin, Bee Cave, Manchaca, and Buda. Free delivery is available in the South Austin area.',
+    "question": "What does a baby gear package cost?",
+    "answer": "The Sleep Tight package is listed at $32 a day with a three-day minimum. That’s $96 for three days before any delivery charges, taxes or fees. BabyQuip shows the final total for your dates."
   },
   {
-    question: 'Is the gear safe and clean?',
-    answer: 'Absolutely. All gear is fully insured, thoroughly sanitized between each rental, and from trusted brands. We follow all current safety standards and recall guidelines.',
+    "question": "Can I pick up the gear myself?",
+    "answer": "Yes. Choose self-pickup and return on BabyQuip to avoid the delivery charge. You’ll receive the exact pickup address after your reservation is confirmed."
   },
   {
-    question: 'Can you deliver to a hotel?',
-    answer: 'Yes! We deliver to hotels, Airbnbs, VRBOs, family homes, event venues -- anywhere you need gear in the Austin area. We coordinate with front desks and property managers regularly.',
+    "question": "Can I rent gear for today?",
+    "answer": "Message Teresa through BabyQuip first. She’ll need to confirm whether the gear and a delivery or pickup window are available today."
   },
   {
-    question: 'What if I need something not listed?',
-    answer: 'Reach out! With 118+ items in our inventory, we likely have what you need. If not, we can often source it for you.',
-  },
-  {
-    question: 'How does pickup work?',
-    answer: 'Just leave the gear in your room or at a designated spot. We coordinate a pickup time and handle everything. No need to disassemble -- we take care of it.',
-  },
-  {
-    question: 'Do you offer packages?',
-    answer: 'Yes! We offer bundled packages (newborn, toddler, beach day, etc.) at a better value than renting items individually. Custom packages are available too.',
-  },
+    "question": "Will Teresa install a rental car seat?",
+    "answer": "You’ll need to install the seat yourself. BabyQuip providers can supply the manufacturer’s instructions but cannot install car seats."
+  }
 ];
