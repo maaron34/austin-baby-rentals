@@ -10,12 +10,12 @@ export default function Footer(){
  <section className="end" data-place="closing" aria-labelledby="closing"><h2 id="closing">Ready to pack a little lighter?</h2><p>Check your dates and reserve with Teresa on BabyQuip.</p><Book>Book Now</Book></section>
  <footer data-place="footer"><div className="wrap">
   <div className="cols">
-   <div><h2>Austin Baby Rentals</h2><p>Baby gear rentals from Teresa A.,<br/>a BabyQuip Quality Provider in Austin, Texas.</p></div>
+   <div><h2>Austin Baby Rentals</h2><p>Baby gear rentals from Teresa A.,<br/>who rents through BabyQuip in Austin, Texas.</p></div>
    <div><h2>Rent</h2><ul>{RENT.map(([h,n])=><li key={h}><a href={h}>{n}</a></li>)}</ul></div>
    <div><h2>Plan</h2><ul>{PLAN.map(([h,n])=><li key={h}><a href={h}>{n}</a></li>)}</ul></div>
    <div><h2>Contact</h2><ul><li><a href={PHONE_LINK}>Call {PHONE}</a></li><li><Out href={shopUrl()}>Message on BabyQuip</Out></li></ul></div>
   </div>
-  <p className="legal">© 2026 Austin Baby Rentals. Gear images are illustrations. Exact models are listed on BabyQuip.</p>
+  <p className="legal">© 2026 Austin Baby Rentals. Gear photos come from Teresa’s BabyQuip listings. Models can vary, so confirm yours when you book.</p>
  </div></footer>
  </>
 }

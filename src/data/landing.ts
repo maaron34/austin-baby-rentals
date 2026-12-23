@@ -3,14 +3,14 @@ import type {FAQItem} from './content';
 
 export interface Landing {
   slug: string; name: string; title: string; description: string; h1: string; lede: string;
-  photo: number; category: string; cta: string; sections: Section[]; faq: FAQItem[]; related: [string, string][];
+  photo: string; category: string; cta: string; sections: Section[]; faq: FAQItem[]; related: [string, string][];
 }
 const TOT_SQUAD = 'https://support.babyquip.com/help_center/car-seat-safety-and-installation-policy-at-babyquip';
 const DPS = 'https://www.dps.texas.gov/section/media-and-communications-office/texas-occupant-restraint-laws';
 
 export const LANDINGS: Landing[] = [
 {
-  slug:'car-seat-rental-austin', name:'Car seat rental', photo:2, category:'/carseats', cta:'See car seats on BabyQuip',
+  slug:'car-seat-rental-austin', name:'Car seat rental', photo:'graco-extend2fit-convertible-car-seat', category:'/carseats', cta:'See car seats on BabyQuip',
   title:'Car Seat Rental in Austin, TX | Infant, Convertible, and Booster',
   description:'Rent an infant, convertible, or booster car seat in Austin from $8 a day. Meet Teresa at your rental car or have it delivered to your hotel, Airbnb, or home.',
   h1:'Car seat rental in Austin',
@@ -50,7 +50,7 @@ export const LANDINGS: Landing[] = [
   related:[['/blog/car-seat-rental-austin-airport','Renting a car seat when you fly into AUS'],['/stroller-rental-austin','Stroller rental in Austin'],['/crib-rental-austin','Crib rental in Austin']],
 },
 {
-  slug:'crib-rental-austin', name:'Crib rental', photo:0, category:'/cribs-sleep', cta:'See cribs on BabyQuip',
+  slug:'crib-rental-austin', name:'Crib rental', photo:'fullsizecribwithlinens', category:'/cribs-sleep', cta:'See cribs on BabyQuip',
   title:'Crib Rental in Austin, TX | Cribs, Pack ’n Plays, and Bassinets',
   description:'Rent a full-size crib, Pack ’n Play, travel crib, or bassinet in Austin from $10 a day. Get delivery to your hotel, Airbnb, or family home, or pick it up.',
   h1:'Crib and bassinet rental in Austin',
@@ -85,7 +85,7 @@ export const LANDINGS: Landing[] = [
   related:[['/blog/crib-rental-austin-hotels-airbnbs','Renting a crib for a hotel, Airbnb, or family visit'],['/blog/best-austin-hotels-families-babies','Austin hotels for families with babies'],['/high-chair-rental-austin','High chair rental in Austin']],
 },
 {
-  slug:'stroller-rental-austin', name:'Stroller rental', photo:1, category:'/strollers', cta:'See strollers on BabyQuip',
+  slug:'stroller-rental-austin', name:'Stroller rental', photo:'uppababy-cruz-stroller-not-available-for-same-day-orders', category:'/strollers', cta:'See strollers on BabyQuip',
   title:'Stroller Rental in Austin, TX | Umbrella, Jogging, and Double',
   description:'Rent an umbrella, full-size, or double jogging stroller in Austin from $5 a day. Compare models for downtown, the lake trail, and festivals.',
   h1:'Stroller rental in Austin',
@@ -117,7 +117,7 @@ export const LANDINGS: Landing[] = [
   related:[['/blog/acl-festival-with-kids-parent-guide','ACL Fest with kids'],['/austin-guide','Austin family travel guide'],['/car-seat-rental-austin','Car seat rental in Austin']],
 },
 {
-  slug:'high-chair-rental-austin', name:'High chair rental', photo:3, category:'/mealtime-and-feeding', cta:'See high chairs on BabyQuip',
+  slug:'high-chair-rental-austin', name:'High chair rental', photo:'chicco-zest-high-chair', category:'/mealtime-and-feeding', cta:'See high chairs on BabyQuip',
   title:'High Chair Rental in Austin, TX | $9 a Day, Delivery Available',
   description:'Rent a high chair in Austin from $9 a day, or a booster seat for $5. Compare folding, reclining, and Stokke Tripp Trapp chairs for an Airbnb or family home.',
   h1:'High chair rental in Austin',

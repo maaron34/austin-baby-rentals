@@ -13,8 +13,10 @@ export function Book({path='',children='Book on BabyQuip'}:{path?:string;childre
 export function Stars({size=18}:{size?:number}){
  return <span className="stars" role="img" aria-label="5 out of 5 stars">{[0,1,2,3,4].map(i=><Star key={i} size={size} fill="currentColor" aria-hidden="true"/>)}</span>
 }
-export function Photo({index}:{index:number}){
- return <i aria-hidden="true" className="obj" style={{backgroundPosition:(index%3)*50+'% '+(index>=3?100:0)+'%'}}/>
+/** A picture from Teresa's own BabyQuip listing. Decorative, because the item's name is always beside it. */
+export function Photo({slug,small=false,eager=false}:{slug:string;small?:boolean;eager?:boolean}){
+ const size=small?136:400
+ return <img className={small?'thumb':'obj'} src={'/photos/'+slug+(small?'-s':'')+'.webp'} alt="" width={size} height={size} loading={eager?undefined:'lazy'} decoding="async"/>
 }
 export function JsonLd({data}:{data:object}){
  return <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(data).replace(/</g,'\\u003c')}}/>
@@ -30,13 +32,13 @@ export function Rich({text}:{text:string}){
 }
 
 export interface Crumb {name:string; path:string}
-export function PageHead({title,lede,photo,crumbs,here,children}:{title:string;lede:string;photo?:number;crumbs?:Crumb[];here?:string;children?:ReactNode}){
+export function PageHead({title,lede,photo,crumbs,here,children}:{title:string;lede:string;photo?:string;crumbs?:Crumb[];here?:string;children?:ReactNode}){
  return <section className="page-head" data-place="page_header"><div className="wrap">
   <div className="copy">
    {crumbs&&<nav className="crumbs" aria-label="Breadcrumb">{[{name:'Home',path:'/'},...crumbs].map((c,i)=>i?<span key={c.path}><a href={c.path}>{c.name}</a></span>:<a key={c.path} href={c.path}>{c.name}</a>)}{here&&<span aria-current="page">{here}</span>}</nav>}
    <h1>{title}</h1><p className="lede">{lede}</p>{children}
   </div>
-  {photo!==undefined&&<Photo index={photo}/>}
+  {photo!==undefined&&<Photo slug={photo} eager/>}
  </div>
  {crumbs&&<JsonLd data={{'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{name:'Home',path:'/'},...crumbs,{name:here??title,path:''}].map((c,i)=>({'@type':'ListItem',position:i+1,name:c.name,...(c.path?{item:BASE_URL+c.path}:{})}))}}/>}
  </section>
@@ -44,23 +46,22 @@ export function PageHead({title,lede,photo,crumbs,here,children}:{title:string;l
 
 export function GearRow({item,sale=false}:{item:Rental;sale?:boolean}){
  const [name,price,slug,note]=item
- return <li className="row-item"><a className="row" href={itemUrl(slug)} target="_blank" rel="noopener"><span>{name}{note&&<small>{note}</small>}</span><b>{money(price)}{!sale&&<i> / day</i>}</b><ExternalLink size={17} aria-hidden="true"/><span className="sr">View on BabyQuip (opens in a new tab)</span></a></li>
+ return <li className="row-item"><a className="row" href={itemUrl(slug)} target="_blank" rel="noopener"><Photo slug={slug} small/><span>{name}{note&&<small>{note}</small>}</span><b>{money(price)}{!sale&&<i> / day</i>}</b><ExternalLink size={17} aria-hidden="true"/><span className="sr">View on BabyQuip (opens in a new tab)</span></a></li>
 }
 export function GearRows({slugs}:{slugs:string[]}){
  return <ul className="rows plain" data-place="price_list">{slugs.map(s=><GearRow key={s} item={rental(s)}/>)}</ul>
 }
 
-export function PackageCard({pack,days=MIN_DAYS,art=false}:{pack:Bundle;days?:number;art?:boolean}){
+export function PackageCard({pack,days=MIN_DAYS}:{pack:Bundle;days?:number}){
  return <a className="pack" href={itemUrl(pack.slug)} target="_blank" rel="noopener">
-  {art&&pack.photos&&<span className={'tile t'+(pack.price%6)+' n'+pack.photos.length}>{pack.photos.map((p,i)=><Photo key={i} index={p}/>)}</span>}
+  <span className={'tile t'+(pack.price%6)+' n'+pack.photos.length}>{pack.photos.map((p,i)=><Photo key={i} slug={p}/>)}</span>
   <h3>{pack.name}</h3><p>{pack.details}</p>{pack.note&&<p className="note">{pack.note}</p>}
   <span className="price"><b>{money(pack.price)} a day</b><small>{money(pack.price*days)} for {days} days, before fees</small></span>
   <span className="go">See it on BabyQuip<span className="sr"> (opens in a new tab)</span></span>
  </a>
 }
 export function PackageCards({slugs}:{slugs:string[]}){
- const packs=slugs.map(bundle), art=packs.every(p=>p.photos) // A row is all pictures or no pictures.
- return <div className={'packs'+(['',' one',' two',' three'][slugs.length]??'')} data-place="package_card">{packs.map(p=><PackageCard key={p.slug} pack={p} art={art}/>)}</div>
+ return <div className={'packs'+(['',' one',' two',' three'][slugs.length]??'')} data-place="package_card">{slugs.map(s=><PackageCard key={s} pack={bundle(s)}/>)}</div>
 }
 
 export function Quote({review}:{review:Review}){

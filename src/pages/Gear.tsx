@@ -1,7 +1,7 @@
 import {useEffect, useRef, useState} from 'react'
 import {Search} from 'lucide-react'
 import {CHECKED, MIN_DAYS, NEEDS, STATS, groups, packages, rentalCount, shopUrl, type Need} from '../data/catalog'
-import {Book, BookBox, GearRow, More, Out, PackageCard, PackageCards, PageHead, Photo, Stars} from '../components/ui'
+import {Book, BookBox, GearRow, More, Out, PackageCard, PackageCards, PageHead, Stars} from '../components/ui'
 
 function normalize(s:string){
  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/pack\s*(?:and|[’']?n|&)\s*play/g,'packplay').replace(/[^a-z0-9]/g,'')
@@ -13,7 +13,6 @@ const LANDING:Record<string,[string,string]>={
  'mealtime-and-feeding':['/high-chair-rental-austin','Help choosing a high chair'],
 }
 
-const ICON:Partial<Record<Need,number>>={stay:3,sleep:0,play:4,safety:2}
 
 function Rating(){
  return <a className="proof" href="/reviews"><Stars/><span><b>{STATS.rating}</b> from <u>{STATS.reviews} BabyQuip reviews</u></span></a>
@@ -37,7 +36,7 @@ export function Packages(){
   </div>
   <p className="small" style={{marginTop:16}}>Every package has a {MIN_DAYS}-day minimum. Prices were checked {CHECKED}. BabyQuip adds delivery, taxes, and fees before you pay.</p>
   {NEEDS.filter(([key])=>!need||need===key).map(([key,name])=><section key={key} style={{marginTop:38}}>
-   <h2 className="iconed">{ICON[key]!==undefined&&<Photo index={ICON[key]}/>}{name}</h2>
+   <h2 className="need">{name}</h2>
    <div className="packs three" data-place={'packages_'+key}>{packages.filter(p=>p.need===key).map(p=><PackageCard key={p.slug} pack={p} days={days}/>)}</div>
   </section>)}
   <div style={{marginTop:44}}><BookBox place="packages_help" title="Need a different mix?" text="Message Teresa on BabyQuip and tell her your dates and your child’s age." label="Ask on BabyQuip"/></div>
@@ -67,7 +66,7 @@ export default function Gear(){
  },[current])
 
  return <>
- <PageHead title="Austin baby gear rentals and prices" lede={'Browse '+rentalCount+' rentals with daily prices. Select any item to see photos and check your dates on BabyQuip.'}>
+ <PageHead title="Austin baby gear rentals and prices" lede={'Browse '+rentalCount+' rentals with daily prices. Select any item to see more photos and check your dates on BabyQuip.'}>
   <label className="find"><Search size={21} aria-hidden="true"/><input type="search" aria-label="Search rentals" placeholder="Search gear, brands, or packages" value={query} onChange={e=>setQuery(e.target.value)}/></label>
   <div role="status">{query&&<p style={{marginTop:12}}>{matches} {matches===1?'result':'results'} <button className="link solo" style={{marginLeft:8}} onClick={()=>setQuery('')}>Clear search</button></p>}</div>
   {!query&&<Rating/>}
@@ -82,7 +81,7 @@ export default function Gear(){
   {results.map(g=>{
    const all=!!term||open.includes(g.path)||g.items.length<=6
    return <section key={g.path} id={g.path} className="shelf" data-place={'gear_'+g.path}>
-    <div className="head"><h2>{g.photo!==undefined&&<Photo index={g.photo}/>}{g.name}</h2>
+    <div className="head"><h2>{g.name}</h2>
      {LANDING[g.path]?<More href={LANDING[g.path][0]}>{LANDING[g.path][1]}</More>:<Out className="link solo" href={shopUrl('/'+g.path)}>See photos on BabyQuip</Out>}</div>
     {g.path==='carseats'&&<p className="callout">You install your rental car seat. BabyQuip providers can share instructions but cannot install seats.</p>}
     <ul className={all?'rows':'rows short'}>{g.items.map(i=><GearRow key={i[2]} item={i} sale={g.path==='for-purchase'}/>)}</ul>
