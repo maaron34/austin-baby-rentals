@@ -1,10 +1,21 @@
-import {CalendarCheck} from 'lucide-react'
-import {SHOP} from '../data/catalog'
-import {trackBookingClick} from '../utils/analytics'
+import {shopUrl} from '../data/catalog'
+import {PHONE, PHONE_LINK} from '../data/content'
+import {Book, Out} from './ui'
+
+const RENT=[['/crib-rental-austin','Crib rentals'],['/car-seat-rental-austin','Car seat rentals'],['/stroller-rental-austin','Stroller rentals'],['/high-chair-rental-austin','High chair rentals'],['/gear','All gear and prices'],['/packages','Packages']]
+const PLAN=[['/austin-guide','Austin family guide'],['/blog','Travel tips'],['/how-it-works','How it works'],['/how-it-works#faq','FAQ'],['/reviews','Reviews']]
+
 export default function Footer(){
  return <>
- <section className="end"><h2>Ready to pack a little lighter?</h2><p>Check your dates and reserve directly with Teresa A. on BabyQuip.</p>
- <a className="cta" href={SHOP} target="_blank" rel="noopener" onClick={()=>trackBookingClick('footer')}><CalendarCheck size={20}/>Book Now</a></section>
- <footer className="wrap"><span>© Austin Baby Rentals · Austin, Texas</span><a href="/gear">Gear &amp; pricing</a><a href="/packages">Packages</a><a href="/how-it-works#faq">FAQ</a><a href="/austin-guide">Austin guide</a><a href="/blog">Travel tips</a><a href="/reviews">Reviews</a><a href="tel:+15127617698" onClick={()=>window.gtag?.('event','phone_click',{placement:'footer'})}>Call (512) 761-7698</a></footer>
+ <section className="end" data-place="closing" aria-labelledby="closing"><h2 id="closing">Ready to pack a little lighter?</h2><p>Check your dates and reserve with Teresa on BabyQuip.</p><Book>Book Now</Book></section>
+ <footer data-place="footer"><div className="wrap">
+  <div className="cols">
+   <div><h2>Austin Baby Rentals</h2><p>Baby gear rentals from Teresa A.,<br/>a BabyQuip Quality Provider in Austin, Texas.</p></div>
+   <div><h2>Rent</h2><ul>{RENT.map(([h,n])=><li key={h}><a href={h}>{n}</a></li>)}</ul></div>
+   <div><h2>Plan</h2><ul>{PLAN.map(([h,n])=><li key={h}><a href={h}>{n}</a></li>)}</ul></div>
+   <div><h2>Contact</h2><ul><li><a href={PHONE_LINK}>Call {PHONE}</a></li><li><Out href={shopUrl()}>Message on BabyQuip</Out></li></ul></div>
+  </div>
+  <p className="legal">© 2026 Austin Baby Rentals. Gear images are illustrations. Exact models are listed on BabyQuip.</p>
+ </div></footer>
  </>
 }

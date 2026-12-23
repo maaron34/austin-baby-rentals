@@ -1,41 +1,29 @@
-import {BadgeCheck, MessageSquare, Star} from 'lucide-react'
-import {CHECKED, SHOP, STATS} from '../data/catalog'
-import {GOOGLE_PROFILE,REVIEWS} from '../data/content'
-import {Book} from '../components/Shop'
+import {useState} from 'react'
+import {CHECKED, STATS, shopUrl} from '../data/catalog'
+import {GOOGLE_PROFILE, REVIEWS, TOPICS, type Topic} from '../data/content'
+import {Book, Out, PageHead, Quote, Stars} from '../components/ui'
 
 export default function Reviews(){
+ const [topic,setTopic]=useState<Topic|null>(null)
+ const shown=REVIEWS.filter(r=>!topic||r.topics.includes(topic))
  return <>
-  <section className="tint review-intro">
-   <div className="wrap">
-    <div className="kicker"><BadgeCheck size={20}/>Teresa A. · BabyQuip Quality Provider</div>
-    <h1>What Austin families say</h1>
-    <div className="review-count">
-     <b>{STATS.rating}</b>
-     <span className="stars" aria-label="5 out of 5 stars">{Array.from({length:5},(_,i)=><Star key={i} size={21} fill="currentColor"/>)}</span>
-     <span>Based on {STATS.reviews} BabyQuip reviews</span>
-    </div>
-    <p>{STATS.reservations} reservations completed on BabyQuip as of {CHECKED}.</p>
-    <div className="actions"><Book source="reviews_hero"/>
-     <a className="under" href={SHOP} target="_blank" rel="noopener" onClick={()=>window.gtag?.('event','review_source_click',{review_source:'babyquip'})}>Read reviews on BabyQuip</a>
-    </div>
-   </div>
-  </section>
-  <section className="wrap review-body">
-   <div className="line"><h2>From recent rentals</h2><a href="/gear" className="under">Browse gear &amp; prices</a></div>
-   <div className="reviews-list">
-    {REVIEWS.map(r=><figure key={r.topic}>
-     <div><span className="stars" aria-label="Five stars">★★★★★</span><b>BabyQuip</b></div>
-     <h3>{r.topic}</h3>
-     <blockquote>“{r.text}”</blockquote>
-     <figcaption>{r.name} · {r.date}</figcaption>
-    </figure>)}
-   </div>
-   <p className="note">Selected excerpts from Teresa’s BabyQuip reviews.</p>
-   <div className="google-panel">
-    <MessageSquare size={31} aria-hidden="true"/>
-    <div><h2>Already rented from Teresa?</h2><p>Share your experience on Google to help other families plan their stay.</p></div>
-    <a href={GOOGLE_PROFILE} target="_blank" rel="noopener" className="under" onClick={()=>window.gtag?.('event','review_source_click',{review_source:'google'})}>Visit Google profile</a>
-   </div>
-  </section>
- </>
+ <PageHead title="Reviews from families who rented in Austin" lede="Families wrote these on BabyQuip after renting from Teresa.">
+  <div className="ratings" data-place="reviews_summary">
+   <div className="rating"><h2 style={{fontSize:21}}>BabyQuip</h2><div className="big">{STATS.rating} <Stars size={24}/></div>
+    <p className="muted">Based on {STATS.reviews} BabyQuip reviews and {STATS.reservations} reservations, checked {CHECKED}.</p>
+    <div className="actions"><Book/><Out className="link solo" href={shopUrl()} review="babyquip">See all {STATS.reviews}</Out></div></div>
+   <div className="rating"><h2 style={{fontSize:21}}>Google</h2><p className="muted">Have you rented from Teresa? Your Google review helps the next family find her.</p>
+    <div className="actions"><Out className="link solo" href={GOOGLE_PROFILE} review="google">Open the Google profile</Out></div></div>
+  </div>
+ </PageHead>
+ <section className="wrap section" style={{paddingTop:32}}>
+  <h2 className="sr">Selected reviews</h2>
+  <div className="chips" role="group" aria-label="Filter reviews" style={{marginBottom:26}}>
+   <button className="chip" aria-pressed={!topic} onClick={()=>setTopic(null)}>All</button>
+   {TOPICS.map(([key,name])=><button key={key} className="chip" aria-pressed={topic===key} onClick={()=>setTopic(key)}>{name}</button>)}
+  </div>
+  <p className="sr" role="status">{shown.length} reviews shown</p>
+  <div className="quotes">{shown.map(r=><Quote key={r.id} review={r}/>)}</div>
+  <p className="small" style={{marginTop:12}}>These are {REVIEWS.length} of Teresa’s {STATS.reviews} BabyQuip reviews. Some are excerpts, and the wording is unchanged.</p>
+ </section></>
 }

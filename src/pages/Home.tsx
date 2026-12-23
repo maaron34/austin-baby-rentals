@@ -1,22 +1,55 @@
-import {BadgeCheck} from 'lucide-react'
-import {STATS} from '../data/catalog'
-import {Book, Categories, FAQ, Featured, Steps} from '../components/Shop'
+import {Home as House, ShieldCheck, ShoppingBag, Sparkles, Truck, Undo2} from 'lucide-react'
+import {STATS, packages} from '../data/catalog'
+import {FAQ_ITEMS, HOW_IT_WORKS_STEPS, TRUST_PAGE, review} from '../data/content'
+import {BLOG_POSTS} from '../data/blog'
+import {Book, Faq, JsonLd, More, Out, PackageCards, Photo, Quote, Stars} from '../components/ui'
+import {BASE_URL} from '../data/seo'
+
+const CATEGORIES=[
+ ['/crib-rental-austin','Cribs & sleep','from $10 a day'],['/stroller-rental-austin','Strollers','from $5 a day'],['/car-seat-rental-austin','Car seats','from $8 a day'],
+ ['/high-chair-rental-austin','High chairs','from $9 a day'],['/gear#toys-books-and-games','Toys & books','for every age'],['/gear#beach-and-outdoor','Outdoor play','for the yard'],
+]
+const STEP_ICONS=[ShoppingBag,Truck,Undo2]
+const GUIDES=['crib-rental-austin-hotels-airbnbs','car-seat-rental-austin-airport','visiting-grandchildren-austin-home']
+
 export default function Home(){
  return <>
- <section className="hero">
- <img width="1774" height="887" fetchPriority="high" className="scene" src="/austin-crib.webp" alt="Smiling baby standing in a white crib"/>
- <div className="wrap"><div className="intro">
- <div className="kicker"><BadgeCheck size={21}/>Teresa A. · BabyQuip Quality Provider</div>
- <h1>Baby gear rentals<br/>in <span>Austin, TX<svg aria-hidden="true" viewBox="0 0 280 18" preserveAspectRatio="none"><path fill="#ffbc38" d="M2 12C65-3 205-2 275 9q8 6-2 6C180 9 92 8 7 18Z"/></svg></span></h1>
- <p>Leave the bulky gear at home. Teresa delivers clean cribs, car seats, strollers and toys to your Austin hotel, Airbnb or family home.</p>
- <div className="actions"><Book source="hero"/><a className="under" href="#packages">View packages</a></div>
- <a className="proof" href="/reviews"><span aria-hidden="true" className="stars">★★★★★</span><b>{STATS.rating}</b> <span>{STATS.reviews} reviews</span><span className="extra">· &nbsp;{STATS.reservations} rentals</span></a>
- </div></div>
- <svg className="burst" viewBox="0 0 60 60" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" aria-hidden="true"><path d="M6 46l21 3M17 15l18 19M47 4l3 19"/></svg>
-<svg className="wave" aria-hidden="true" viewBox="0 0 1440 48" preserveAspectRatio="none"><path fill="white" d="M0 23Q185 -9 425 20T910 22T1440 13V48H0Z"/></svg>
+ <section className="hero" data-place="hero">
+  <img className="scene" width="1774" height="887" fetchPriority="high" src="/austin-crib.webp" srcSet="/austin-crib-900.webp 900w, /austin-crib.webp 1774w" sizes="(max-width:740px) 100vw, 86vw" alt=""/>
+  <div className="wrap"><div className="intro">
+   <h1>Baby gear rentals in <span>Austin, TX<svg aria-hidden="true" viewBox="0 0 280 18" preserveAspectRatio="none"><path fill="#ffbc38" d="M2 12C65-3 205-2 275 9q8 6-2 6C180 9 92 8 7 18Z"/></svg></span></h1>
+   <p>Leave the bulky gear at home. Teresa brings clean cribs, car seats, strollers, and toys to your Austin hotel, Airbnb, or family home.</p>
+   <div className="actions"><Book/><a className="link solo" href="/gear">See gear and prices</a></div>
+   <div><a className="proof" href="/reviews"><Stars/><span><b>{STATS.rating}</b> from <u>{STATS.reviews} BabyQuip reviews</u></span></a></div>
+  </div></div>
+  <svg className="wave" aria-hidden="true" viewBox="0 0 1440 48" preserveAspectRatio="none"><path fill="white" d="M0 23Q185 -9 425 20T910 22T1440 13V48H0Z"/></svg>
  </section>
- <Categories/><Featured/><Steps/>
- <section className="quote" aria-label="BabyQuip review"><span className="stars" aria-label="5 stars">★★★★★</span><blockquote>“She delivered the bassinet straight to our hotel earlier than we requested.”</blockquote><p>Jasmine · February 2026 · BabyQuip</p><a className="under" href="/reviews">Read more reviews</a></section>
- <FAQ/>
+ <div className="wrap"><ul className="facts">
+  <li><House size={24} aria-hidden="true"/><span><b>{STATS.reservations} reservations</b>completed on BabyQuip</span></li>
+  <li><Sparkles size={24} aria-hidden="true"/><span><b>Quality Provider</b>Teresa’s badge on BabyQuip</span></li>
+  <li><ShieldCheck size={24} aria-hidden="true"/><span><b>Insured rentals</b><Out className="link" href={TRUST_PAGE}>BabyQuip’s coverage</Out></span></li>
+  <li><Truck size={24} aria-hidden="true"/><span><b>Delivery or pickup</b>You choose when you book</span></li>
+ </ul></div>
+ <section className="wrap section" id="gear">
+  <div className="head"><h2>What do you need in Austin?</h2><More href="/gear">All 140 rentals</More></div>
+  <div className="cats">{CATEGORIES.map(([href,name,from],i)=><a key={href} className="cat" href={href}><span className={'tile t'+i}><Photo index={i}/></span>{name}<small>{from}</small></a>)}</div>
+ </section>
+ <section className="section tint" id="packages"><div className="wrap">
+  <div className="head"><h2>Packages for the whole stay</h2><More href="/packages">All {packages.length} packages</More></div>
+  <PackageCards slugs={['eat-sleep-play','grandmas-house-weekend-package','sleeptightpackage','austin-backyard-package']}/>
+ </div></section>
+ <section className="wrap section">
+  <div className="head"><h2>What Austin visitors say</h2><More href="/reviews">Read more reviews</More></div>
+  <div className="trio">{['bassinet','condo','rental-car-lot'].map(id=><Quote key={id} review={review(id)}/>)}</div>
+ </section>
+ <section className="section tint" id="how"><div className="wrap"><h2>How it works</h2>
+  <ol className="steps">{HOW_IT_WORKS_STEPS.map((s,i)=>{const Icon=STEP_ICONS[i];return <li key={s.title}><Icon size={32} aria-hidden="true"/><h3>{s.title}</h3><p>{s.description}</p></li>})}</ol>
+ </div></section>
+ <section className="wrap section">
+  <div className="head"><h2>Plan your visit</h2><More href="/austin-guide">Austin family guide</More></div>
+  <div className="guides">{GUIDES.map(g=>BLOG_POSTS.find(p=>p.slug===g)!).map(p=><a key={p.slug} className="guide" href={'/blog/'+p.slug}><h3>{p.title}</h3><p>{p.description}</p></a>)}</div>
+ </section>
+ <section className="section tint" id="faq"><div className="wrap narrow"><h2 style={{marginBottom:14}}>Questions about renting in Austin</h2><Faq items={FAQ_ITEMS}/></div></section>
+ <JsonLd data={{'@context':'https://schema.org','@type':'WebSite','@id':BASE_URL+'/#website',name:'Austin Baby Rentals',url:BASE_URL+'/'}}/>
  </>
 }

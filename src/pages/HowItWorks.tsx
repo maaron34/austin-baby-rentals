@@ -1,99 +1,29 @@
-import { Search, Truck, CheckCircle } from 'lucide-react';
-import { BOOKING_URL, HOW_IT_WORKS_STEPS, FAQ_ITEMS } from '../data/content';
-import { trackBookingClick } from '../utils/analytics';
+import {ShoppingBag, Truck, Undo2} from 'lucide-react'
+import {FAQ_ITEMS, HOW_IT_WORKS_STEPS, TRUST_PAGE, review} from '../data/content'
+import {Book, Faq, More, Out, PageHead, Quote} from '../components/ui'
 
-const STEP_ICONS = [Search, Truck, CheckCircle];
-
-const faqJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: FAQ_ITEMS.map((faq) => ({
-    '@type': 'Question',
-    name: faq.question,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: faq.answer,
-    },
-  })),
-};
-
-export default function HowItWorks() {
-  return (
-    <>
-      <section className="bg-sage-light py-12 px-4">
-        <div className="max-w-6xl mx-auto text-center">
-          <h1 className="text-3xl md:text-4xl font-bold text-text mb-3">How It Works</h1>
-          <p className="text-text-light max-w-xl mx-auto">
-            Reserve with Teresa A. on BabyQuip for delivery in Austin or local pickup and return.
-          </p>
-        </div>
-      </section>
-
-      {/* Steps */}
-      <section className="py-16 px-4">
-        <div className="max-w-4xl mx-auto">
-          <div className="space-y-12">
-            {HOW_IT_WORKS_STEPS.map((step, i) => {
-              const Icon = STEP_ICONS[i];
-              return (
-                <div key={step.step} className="flex gap-6 items-start">
-                  <div className="flex-shrink-0 w-16 h-16 bg-sage-light rounded-full flex items-center justify-center">
-                    <Icon size={28} className="text-sage-dark" />
-                  </div>
-                  <div>
-                    <div className="text-sm font-semibold text-coral mb-1">Step {step.step}</div>
-                    <h2 className="text-xl font-bold text-text mb-2">{step.title}</h2>
-                    <p className="text-text-light leading-relaxed">{step.description}</p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="text-center mt-12">
-            <p className="mb-5">“The convenience of her dropping off and picking up made the whole process seamless.”<br/>
-            Shannon · <a className="under" href="/reviews">BabyQuip reviews</a></p>
-            <a
-              href={BOOKING_URL}
-              target="_blank"
-              rel="noopener"
-              onClick={() => trackBookingClick('how_it_works_cta')}
-              className="inline-block bg-coral hover:bg-coral-dark text-white font-semibold px-8 py-3.5 rounded-full text-lg no-underline transition-colors"
-            >
-              Book on BabyQuip
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ JSON-LD */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
-
-      {/* FAQ */}
-      <section id="faq" className="bg-warm-gray py-16 px-4">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-3xl font-bold text-center mb-10">Frequently Asked Questions</h2>
-          <div className="space-y-4">
-            {FAQ_ITEMS.map((faq, i) => (
-              <details
-                key={i}
-                className="bg-white rounded-xl shadow-sm group"
-              >
-                <summary className="p-5 cursor-pointer font-semibold text-text list-none flex justify-between items-center">
-                  {faq.question}
-
-                </summary>
-                <div className="px-5 pb-5 text-text-light leading-relaxed">
-                  {faq.answer}
-                </div>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-    </>
-  );
+const ICONS=[ShoppingBag,Truck,Undo2]
+const COMPARE=[
+ ['Cost','Based on your address and shown before you book','No delivery charge'],
+ ['Where','Your hotel, Airbnb, or family home','The exact address arrives after your booking is confirmed'],
+ ['Best for','Cribs, high chairs, and packages','A stroller or toys when you already have a car'],
+]
+export default function HowItWorks(){
+ return <>
+ <PageHead title="How renting baby gear in Austin works" lede="You reserve and pay on BabyQuip. Teresa arranges your delivery and pickup and answers your questions."><div className="actions"><Book/><a className="link solo" href="/gear">See gear and prices</a></div></PageHead>
+ <section className="wrap section"><h2>Three steps</h2><ol className="steps">{HOW_IT_WORKS_STEPS.map((s,i)=>{const Icon=ICONS[i];return <li key={s.title}><Icon size={32} aria-hidden="true"/><h3>{s.title}</h3><p>{s.description}</p></li>})}</ol></section>
+ <section className="section tint"><div className="wrap split">
+  <div className="prose"><h2 style={{marginTop:0}}>Delivery or self-pickup</h2>
+   <div className="table"><table><thead><tr><th scope="col"><span className="sr">Question</span></th><th scope="col">Delivery</th><th scope="col">Self-pickup</th></tr></thead><tbody>{COMPARE.map(([k,a,b])=><tr key={k}><th scope="row">{k}</th><td>{a}</td><td>{b}</td></tr>)}</tbody></table></div></div>
+  <div className="prose"><h2 style={{marginTop:0}}>What to send Teresa</h2><ul className="ticks plain">
+   <li>Your full address, with the unit number or gate code</li><li>The name on the hotel or Airbnb booking</li><li>Your check-in and checkout times</li><li>Your child’s age, and height and weight for a car seat</li></ul></div>
+ </div></section>
+ <section className="wrap section split">
+  <div className="prose"><h2 style={{marginTop:0}}>What BabyQuip covers</h2><ul className="ticks plain">
+   <li>BabyQuip includes liability insurance with every rental.</li><li>Providers follow BabyQuip’s cleaning standards.</li><li>Quality Providers, including Teresa, pass a third-party background check.</li></ul>
+   <p><Out className="link solo" href={TRUST_PAGE}>Read BabyQuip’s trust and safety page</Out></p></div>
+  <div><Quote review={review('shannon')}/><More href="/reviews">Read more reviews</More></div>
+ </section>
+ <section className="section tint" id="faq"><div className="wrap narrow"><h2 style={{marginBottom:14}}>Rental questions</h2><Faq items={FAQ_ITEMS}/></div></section>
+ </>
 }

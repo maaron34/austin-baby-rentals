@@ -1,377 +1,130 @@
 export interface Neighborhood {
-  slug: string;
-  name: string;
-  title: string;
-  description: string;
-  heroHeading: string;
-  heroSubheading: string;
-  content: string[];
-  highlights: string[];
-  nearbyAttractions: string[];
+  slug: string; name: string; title: string; description: string; h1: string; lede: string;
+  delivery: string[]; outings: string[]; items: string[]; review: string; near: string[];
 }
+const N = (slug: string) => slug + '-baby-gear-rental';
 
 export const NEIGHBORHOODS: Neighborhood[] = [
-  {
-    slug: 'westlake-hills-baby-gear-rental',
-    name: 'Westlake Hills',
-    title: 'Baby Gear Rental in Westlake Hills, Austin TX',
-    description:
-      'Rent cribs, strollers, car seats and baby gear delivered to your door in Westlake Hills. Trusted local BabyQuip provider serving Austin families.',
-    heroHeading: 'Baby Gear Rental in Westlake Hills',
-    heroSubheading:
-      'Clean, safe baby equipment delivered right to your Westlake Hills rental, hotel, or home.',
-    content: [
-      'Westlake Hills is one of Austin\'s most sought-after family neighborhoods, with its rolling terrain, top-rated Eanes ISD schools, and easy access to both downtown and the Hill Country. Whether you\'re visiting grandparents for the holidays, staying in a vacation rental along Bee Creek Road, or in town for an event at the Westlake Performing Arts Center, Austin Baby Rentals makes it easy to travel light. We deliver cribs, strollers, car seats, and more directly to your door in Westlake Hills.',
-      'Families love Westlake Hills for its quiet, tree-lined streets and proximity to outdoor fun. Wild Basin Wilderness Preserve is a favorite for easy nature walks with toddlers, and the Westlake community parks have playgrounds perfect for little ones. Rent a jogging stroller and take the whole family for a morning walk along the hike-and-bike trails nearby, or grab a lightweight stroller for a trip to the Hill Country Galleria.',
-      'For a rental in the hills, send Teresa the gate instructions, parking details and floor where the crib will go. Check with the host before arranging access ahead of your arrival.',
-      'Austin Baby Rentals is a locally owned BabyQuip provider, and we know Westlake Hills inside and out. From the best brunch spots at Cups & Cones to afternoon ice cream runs, we can point you toward family-friendly picks while making sure you have every piece of gear you need for a comfortable stay.',
-    ],
-    highlights: [
-      'Crib and high chair delivery to family homes and vacation rentals',
-      'Minutes from Wild Basin Wilderness Preserve and the Pennybacker Bridge overlook',
-      'Top-rated Eanes ISD school district, popular with relocating families',
-      'Quiet residential streets perfect for stroller walks',
-      'Close to Hill Country Galleria shopping and dining',
-    ],
-    nearbyAttractions: [
-      'Wild Basin Wilderness Preserve',
-      'Pennybacker Bridge (360 Overlook)',
-      'Hill Country Galleria',
-      'Westlake Community Parks',
-      'Bee Creek Road scenic area',
-    ],
-  },
-  {
-    slug: 'tarrytown-baby-gear-rental',
-    name: 'Tarrytown',
-    title: 'Baby Gear Rental in Tarrytown, Austin TX',
-    description:
-      'Baby gear rental delivered to Tarrytown, Austin. Cribs, strollers, car seats and more from a trusted local BabyQuip provider. Book online today.',
-    heroHeading: 'Baby Gear Rental in Tarrytown',
-    heroSubheading:
-      'Everything your baby needs, delivered to your Tarrytown home, rental, or hotel.',
-    content: [
-      'Tarrytown is one of Austin\'s most charming and walkable neighborhoods, tucked between MoPac and Lake Austin. With its canopy of live oaks, mid-century homes, and a strong sense of community, it draws families who love being close to downtown without the noise. If you\'re visiting Tarrytown with a baby or toddler, Austin Baby Rentals delivers clean, safe baby gear right to your doorstep so you can skip the hassle of flying with bulky equipment.',
-      'The neighborhood is wonderfully family-friendly. Spend a morning at Reed Park, where toddlers love the shaded playground, or walk to the Hula Hut on Lake Austin Boulevard for a casual lunch with a water view. Walsh Boat Landing is a perfect spot to let little ones watch the boats while you enjoy the breeze. With a rented stroller from Austin Baby Rentals, exploring Tarrytown on foot feels effortless.',
-      'For a stay near Windsor Road or Exposition Boulevard, check whether the guest suite has a separate entrance. Arrange a time with Teresa and the host if you want a crib brought in before arrival.',
-      'As a local BabyQuip provider based right here in Austin, we pride ourselves on keeping our inventory spotless and up to date. Every car seat, crib, and stroller meets current safety standards. Tarrytown families, both visiting and local, trust us to provide reliable baby gear rental with personal, friendly service.',
-    ],
-    highlights: [
-      'Walkable streets shaded by live oaks, perfect for stroller outings',
-      'Steps from Lake Austin and the Hula Hut waterfront dining',
-      'Beautiful short-term rentals and historic homes throughout the neighborhood',
-      'Close to Casis Elementary and the Tarrytown shopping village',
-      'Quick drive to Zilker Park, Barton Springs, and downtown Austin',
-    ],
-    nearbyAttractions: [
-      'Reed Park & Playground',
-      'Hula Hut on Lake Austin',
-      'Walsh Boat Landing',
-      'Deep Eddy Pool',
-      'Tarrytown Shopping Village',
-    ],
-  },
-  {
-    slug: 'downtown-austin-baby-gear-rental',
-    name: 'Downtown Austin',
-    title: 'Baby Gear Rental in Downtown Austin, TX',
-    description:
-      'Rent baby gear in downtown Austin. Cribs, strollers, and car seats delivered to your hotel or condo. Trusted local BabyQuip provider. Book now.',
-    heroHeading: 'Baby Gear Rental in Downtown Austin',
-    heroSubheading:
-      'Traveling to downtown Austin with a baby? We deliver cribs, strollers, and car seats to your hotel or rental.',
-    content: [
-      'Staying downtown for a wedding or a conference? A hotel may offer a portable playard when you expected a full-size crib. Ask the front desk what it supplies and whether it can reserve one before you decide what to rent.',
-      'Staying downtown with a little one is easier than you might think. The Ann and Roy Butler Hike-and-Bike Trail is gorgeous for a morning stroller ride along the lake, and the Waterloo Park playground gives toddlers a great place to burn off energy. Pop into the Blanton Museum of Art for a quiet, stroller-friendly cultural outing, or walk over to Republic Square for a Saturday morning farmers market.',
-      'For hotel delivery, put the guest name on the reservation and check whether bell services can hold the gear. Ask whether you need to be present to let Teresa into the room. Coordinate a separate plan for any car seat you need on your first ride.',
-      'Austin Baby Rentals is your local BabyQuip provider, and we know downtown inside and out. We coordinate with hotel concierge teams and Airbnb hosts regularly to make sure your gear is waiting when you walk in the door. Traveling with a baby does not have to be stressful. Let us handle the gear while you enjoy Austin.',
-    ],
-    highlights: [
-      'Delivery to all major downtown hotels including the W, JW Marriott, Fairmont, and LINE',
-      'Steps from Lady Bird Lake hike-and-bike trail for stroller walks',
-      'Perfect for families attending SXSW, ACL, weddings, and conferences',
-      'Walking distance to the Blanton Museum, Waterloo Park, and Republic Square',
-      'Easy access to rideshare and public transit for exploring the whole city',
-    ],
-    nearbyAttractions: [
-      'Lady Bird Lake Hike-and-Bike Trail',
-      'Waterloo Park & Playground',
-      'Blanton Museum of Art',
-      'Congress Avenue Bridge (bat watching)',
-    ],
-  },
-  {
-    slug: 'south-congress-baby-gear-rental',
-    name: 'South Congress',
-    title: 'Baby Gear Rental in South Congress (SoCo), Austin TX',
-    description:
-      'Baby gear rental on South Congress, Austin. Cribs, strollers, car seats delivered to your SoCo hotel or vacation rental. Book with a local provider.',
-    heroHeading: 'Baby Gear Rental on South Congress',
-    heroSubheading:
-      'Exploring SoCo with your little one? We deliver baby gear straight to your door.',
-    content: [
-      'South Congress, known lovingly as SoCo, is one of Austin\'s most iconic strips. With its quirky boutiques, famous food trucks, colorful murals, and the legendary Continental Club, it is a must-visit for anyone coming to Austin. And yes, it is absolutely doable with a baby in tow. Austin Baby Rentals delivers strollers, cribs, car seats, and more to any South Congress address so you can stroll the avenue hands-free and hassle-free.',
-      'SoCo is surprisingly family-friendly during the day. Grab breakfast tacos at Jo\'s Coffee (right under the famous "I love you so much" mural), browse the toy selection at Tesoros, or let your toddler people-watch from a shaded patio at Perla\'s. A lightweight rental stroller makes navigating the busy sidewalks and shops so much easier. Many families snap their favorite Austin family photo right here on the avenue.',
-      'For a South Congress hotel, check with the front desk about storage and elevator access. For a vacation rental between South Congress and South First, make sure the provider knows whether the booking is for the front house or the guest unit.',
-      'As a local mom and BabyQuip provider, I know how overwhelming it can feel to plan a trip with a baby. That is exactly why Austin Baby Rentals exists. We take the gear logistics off your plate so you can focus on making memories. SoCo is one of our most popular delivery areas, and families come back trip after trip.',
-    ],
-    highlights: [
-      'Walk the famous South Congress Avenue with a lightweight rental stroller',
-      'Delivery to Hotel San Jose, Austin Motel, South Congress Hotel, and all vacation rentals',
-      'Family-friendly restaurants, coffee shops, and boutiques on every block',
-      'Minutes from Zilker Park, Barton Springs Pool, and Lady Bird Lake',
-      'One of Austin\'s most photographed neighborhoods for family vacation pics',
-    ],
-    nearbyAttractions: [
-      'Jo\'s Coffee & "I love you so much" mural',
-      'Hotel San Jose courtyard',
-      'Zilker Park (walking distance)',
-      'Perla\'s Seafood',
-      'The Continental Club',
-    ],
-  },
-  {
-    slug: 'zilker-baby-gear-rental',
-    name: 'Zilker',
-    title: 'Baby Gear Rental Near Zilker Park, Austin TX',
-    description:
-      'Rent baby gear near Zilker Park in Austin. Cribs, strollers, car seats delivered to your vacation rental. Trusted local BabyQuip provider.',
-    heroHeading: 'Baby Gear Rental Near Zilker Park',
-    heroSubheading:
-      'Headed to Zilker with the family? We deliver baby gear so you can pack light and play big.',
-    content: [
-      'Zilker is the crown jewel of Austin\'s outdoor scene, and families flock here year-round. The 351-acre Zilker Metropolitan Park is home to Barton Springs Pool, the Zilker Botanical Garden, the Austin Nature and Science Center, and the beloved Zilker miniature train train. Whether you are staying in a nearby vacation rental for ACL Music Festival or just visiting for the weekend, Austin Baby Rentals delivers everything you need for your little one directly to your door.',
-      'There is so much to do in Zilker with a baby or toddler. The Zilker playground is one of the best in the city, with climbing structures and swings for every age. Barton Springs has a shallow wading area that toddlers adore on hot summer days. The Botanical Garden has flat, stroller-friendly paths through gorgeous landscaped grounds. And the Nature and Science Center is free, interactive, and perfect for curious little minds.',
-      'The Zilker neighborhood itself is full of charming bungalows and updated homes, many of which are listed as short-term rentals. We deliver full-size cribs, pack and plays, baby monitors, high chairs, and strollers to addresses throughout the Zilker area, including the streets around Barton Hills Drive and Robert E. Lee Road. Everything arrives clean, assembled, and ready to use.',
-      'Austin Baby Rentals is a local BabyQuip provider, and the Zilker area is one of our favorite delivery zones. We love helping families enjoy the outdoors without stressing about gear. Rent a jogging stroller for a run along the Barton Creek Greenbelt, or grab a wagon for a day at the park. We have everything you need for an unforgettable Austin family trip.',
-    ],
-    highlights: [
-      'Steps from Barton Springs Pool, the Botanical Garden, and the Nature and Science Center',
-      'Flat, stroller-friendly trails throughout Zilker Park',
-      'Popular area for ACL Fest, Trail of Lights, and Zilker Kite Festival visitors',
-      'Tons of family-friendly short-term rental homes in the neighborhood',
-      'Access to the Barton Creek Greenbelt for hiking with a baby carrier',
-    ],
-    nearbyAttractions: [
-      'Barton Springs Pool',
-      'Zilker Botanical Garden',
-      'Austin Nature and Science Center',
-      'Zilker Park playground and Zilker miniature train',
-      'Barton Creek Greenbelt trailheads',
-    ],
-  },
-  {
-    slug: 'barton-creek-baby-gear-rental',
-    name: 'Barton Creek',
-    title: 'Baby Gear Rental in Barton Creek, Austin TX',
-    description:
-      'Baby gear rental in Barton Creek, Austin. Cribs, strollers, and car seats delivered to your home or rental. Trusted local BabyQuip provider.',
-    heroHeading: 'Baby Gear Rental in Barton Creek',
-    heroSubheading:
-      'Visiting the Barton Creek area with your family? We bring the baby gear to you.',
-    content: [
-      'Barton Creek is a beautiful, upscale community nestled along the greenbelt on Austin\'s west side. Known for the Barton Creek Resort and Spa, world-class golf courses, and stunning Hill Country views, it is a popular destination for family getaways and relocations alike. Austin Baby Rentals delivers baby gear throughout the Barton Creek area so you can enjoy the resort life or settle into your vacation home without hauling car seats and cribs across the state.',
-      'If you are staying at the Omni Barton Creek Resort, we coordinate directly with the front desk to have your crib, high chair, or stroller ready in your room. The resort is wonderful for families, with its pools, nature trails, and spacious suites. But traveling with a baby means needing a lot of stuff, and airline baggage fees add up fast. Renting locally is easier, cheaper, and less stressful.',
-      'For a family gathering near Barton Creek, check which items your host already has. A high chair and toy bin can be useful downstairs even if you only need a travel crib upstairs.',
-      'We are a local Austin family, and we run our BabyQuip baby gear rental with the same care we would want for our own kids. Every item is cleaned and safety-checked between rentals. Barton Creek families appreciate our personal touch and reliability. Book online, and we will take care of the rest.',
-    ],
-    highlights: [
-      'Delivery to the Omni Barton Creek Resort and Spa',
-      'Upscale Hill Country community with gorgeous greenbelt access',
-      'Popular destination for family reunions, golf trips, and holiday gatherings',
-      'Minutes from the Barton Creek Greenbelt hiking trails',
-      'Close to Barton Creek Square Mall for family shopping trips',
-    ],
-    nearbyAttractions: [
-      'Omni Barton Creek Resort & Spa',
-      'Barton Creek Greenbelt',
-      'Barton Creek Square Mall',
-      'Lost Creek neighborhood parks',
-      'Sculpture Falls trail',
-    ],
-  },
-  {
-    slug: 'east-austin-baby-gear-rental',
-    name: 'East Austin',
-    title: 'Baby Gear Rental in East Austin, TX',
-    description:
-      'Rent baby gear in East Austin. Cribs, strollers, car seats delivered to your Airbnb or rental. Local BabyQuip provider serving East Austin families.',
-    heroHeading: 'Baby Gear Rental in East Austin',
-    heroSubheading:
-      'Staying on the east side? We deliver baby gear to your door in East Austin.',
-    content: [
-      'East Austin is one of the city\'s most vibrant and creative neighborhoods, bursting with murals, craft breweries, farm-to-table restaurants, and some of the best food trucks in the country. It has also become one of Austin\'s hottest areas for vacation rentals, with beautifully designed Airbnbs lining the streets of Holly, East Cesar Chavez, and the Govalle-Johnston Terrace area. Austin Baby Rentals delivers cribs, strollers, car seats, and more to every corner of the east side.',
-      'East Austin is surprisingly great with kids. Start your morning at Cenote on East Cesar Chavez with a cortado while your toddler snacks on a pastry. Walk over to the HOPE Outdoor Gallery (now relocated to Carson Creek) or wander the colorful streets looking at murals. The Meanwhile Brewing Company has a huge outdoor space where kids can run around while parents enjoy a local beer. And Boggy Creek Farm is a wonderful stop for little ones who love animals and fresh produce.',
-      'For a condo on the east side, confirm elevator access and the building’s policy on deliveries. In a smaller guest house, compare the dimensions of a travel crib and a full-size crib before choosing.',
-      'Austin Baby Rentals is run by a local mom who knows these neighborhoods well. East Austin is one of our busiest delivery areas, especially during SXSW, ACL, and the summer months. Book early for festival season, and let us handle the gear while you soak in the east side vibes.',
-    ],
-    highlights: [
-      'One of Austin\'s top Airbnb neighborhoods with tons of stylish vacation rentals',
-      'Incredible food scene: Franklin BBQ, Suerte, Nixta Taqueria, and hundreds of food trucks',
-      'Family-friendly breweries with outdoor play areas',
-      'Colorful murals and street art that make for perfect family photos',
-      'Easy access to downtown, Lady Bird Lake, and the east side trail system',
-    ],
-    nearbyAttractions: [
-      'Meanwhile Brewing Company',
-      'Boggy Creek Farm',
-      'East Cesar Chavez restaurants and murals',
-      'Franklin Barbecue',
-      'Fiesta Gardens on Lady Bird Lake',
-    ],
-  },
-  {
-    slug: 'bee-cave-baby-gear-rental',
-    name: 'Bee Cave',
-    title: 'Baby Gear Rental in Bee Cave, TX (Near Austin)',
-    description:
-      'Baby gear rental in Bee Cave, TX. Cribs, strollers, car seats delivered to your vacation rental or home. Trusted BabyQuip provider near Austin.',
-    heroHeading: 'Baby Gear Rental in Bee Cave',
-    heroSubheading:
-      'Visiting Bee Cave with your family? We deliver clean, safe baby gear to your door.',
-    content: [
-      'Bee Cave is a charming Hill Country community just west of Austin, known for its excellent schools, family-friendly atmosphere, and easy access to Lake Travis. Families visit Bee Cave for lake getaways, holiday visits with relatives in the Falconhead and Spanish Oaks communities, and weekend escapes to the Hill Country. Austin Baby Rentals delivers cribs, strollers, car seats, high chairs, and more throughout Bee Cave and the surrounding area.',
-      'The Bee Cave area is wonderful for families with young children. The Hill Country Galleria is an open-air shopping center with a splash pad, playground, and live music on the lawn. Bee Cave Central Park has a fantastic playground and walking trails. And of course, Lake Travis is just minutes away for boat days, swimming, and lakeside dining at spots like The Oasis.',
-      'In Bee Cave, confirm any gate or entry instructions for your rental. If you need a car seat for a drive to the lake, plan time to install it yourself.',
-      'As a BabyQuip provider based in Austin, we serve Bee Cave regularly and know the area well. Our gear is always spotless and meets current safety standards. Whether you are in town for a week at the lake or a quick visit with family, we make traveling with a baby to Bee Cave so much easier.',
-    ],
-    highlights: [
-      'Gateway to Lake Travis with lakeside dining and water activities',
-      'Hill Country Galleria splash pad and playground for toddlers',
-      'Popular with visiting families staying in Falconhead and Spanish Oaks rentals',
-      'Bee Cave Central Park with trails and a great playground',
-      'Quiet, safe Hill Country community with a small-town feel',
-    ],
-    nearbyAttractions: [
-      'Lake Travis and Lakeway',
-      'Hill Country Galleria',
-      'Bee Cave Central Park',
-      'The Oasis on Lake Travis',
-      'Hamilton Pool Preserve (seasonal)',
-    ],
-  },
-  {
-    slug: 'rollingwood-baby-gear-rental',
-    name: 'Rollingwood',
-    title: 'Baby Gear Rental in Rollingwood, Austin TX',
-    description:
-      'Rent baby gear in Rollingwood, Austin. Cribs, strollers, car seats delivered to your home or vacation rental. Local BabyQuip provider you can trust.',
-    heroHeading: 'Baby Gear Rental in Rollingwood',
-    heroSubheading:
-      'Need baby gear in Rollingwood? We deliver, set up, and pick up so you can relax.',
-    content: [
-      'Rollingwood is a tiny, tucked-away gem right between Zilker and Westlake Hills. This tight-knit community of about 1,500 residents feels like a small town even though it sits minutes from downtown Austin. With tree-lined streets, beautiful mid-century and updated homes, and an incredible sense of community, Rollingwood attracts families who want a quiet, safe neighborhood with big-city access. Austin Baby Rentals delivers baby gear throughout Rollingwood for visiting families and new residents getting settled.',
-      'What makes Rollingwood special for families is its location. You are a short drive from Zilker Park, Barton Springs Pool, and the Barton Creek Greenbelt, but your street feels like a peaceful retreat. The Rollingwood City Park is a beloved gathering spot with playground equipment and open green space. And the Hatley community pool is where neighborhood families spend their summers.',
-      'Visiting grandparents in Rollingwood for the holidays? In town for a wedding nearby? We deliver full-size cribs, pack and plays, strollers, car seats, baby monitors, high chairs, and bath tubs. Everything arrives cleaned and assembled. We set it up in the room of your choice and come back to pick it up when you are done. No stress, no mess.',
-      'Austin Baby Rentals is a locally owned BabyQuip baby gear rental service. We live in the Austin area, and Rollingwood is one of the neighborhoods we know and love. Families here appreciate the personal service and knowing that their baby\'s gear was handled with care.',
-    ],
-    highlights: [
-      'Quiet, family-focused community of just 1,500 residents',
-      'Minutes from Zilker Park, Barton Springs Pool, and the Greenbelt',
-      'Beautiful tree-lined streets ideal for evening stroller walks',
-      'Popular destination for holiday visits with grandparents and extended family',
-      'Zoned for highly rated Eanes ISD schools',
-    ],
-    nearbyAttractions: [
-      'Rollingwood City Park',
-      'Zilker Park and Barton Springs Pool',
-      'Barton Creek Greenbelt (Gus Fruh entrance nearby)',
-      'Zeta Brewing Company',
-      'Bee Creek Road trails',
-    ],
-  },
-  {
-    slug: 'circle-c-baby-gear-rental',
-    name: 'Circle C',
-    title: 'Baby Gear Rental in Circle C Ranch, Austin TX',
-    description:
-      'Baby gear rental in Circle C Ranch, Austin. Cribs, strollers, car seats delivered to your door. Local BabyQuip provider families trust.',
-    heroHeading: 'Baby Gear Rental in Circle C Ranch',
-    heroSubheading:
-      'Family visiting Circle C? We deliver baby gear so everyone sleeps, eats, and rides in comfort.',
-    content: [
-      'Circle C Ranch is one of south Austin\'s most popular master-planned communities, and it is easy to see why families love it. With miles of greenbelt trails, the Circle C swim center, excellent Austin ISD schools, and a strong neighborhood identity, Circle C is the kind of place where kids ride bikes in the cul-de-sac and neighbors actually know each other. When family visits or friends come to stay, Austin Baby Rentals delivers baby gear right to your Circle C home.',
-      'The neighborhood is packed with family-friendly amenities. The Circle C Community Center has a pool, splash pad, and playground that toddlers go wild for. The Veloway is a paved 3.1-mile loop exclusively for cyclists and rollerbladers, and the adjacent Slaughter Creek Trail is flat and perfect for stroller walks. Grey Rock Golf Club offers a beautiful setting, and the Lady Bird Johnson Wildflower Center is just around the corner.',
-      'Hosting grandchildren in Circle C? The Grandma’s House Weekend package includes a Pack ’n Play, high chair, lightweight stroller and books. Check the space beside the guest bed before choosing a sleep setup.',
-      'Austin Baby Rentals is a local BabyQuip provider, and we serve Circle C regularly. Our baby gear is spotless, up to date on safety standards, and always delivered with a smile. Book online and let us know your dates. We will handle the rest so you can focus on enjoying the visit.',
-    ],
-    highlights: [
-      'Master-planned community with pools, splash pads, and great playgrounds',
-      'Miles of greenbelt trails perfect for stroller walks and family hikes',
-      'Adjacent to the Lady Bird Johnson Wildflower Center',
-      'Spacious homes popular for hosting visiting family and friends',
-      'Strong neighborhood community with events and activities for young families',
-    ],
-    nearbyAttractions: [
-      'Lady Bird Johnson Wildflower Center',
-      'Circle C Community Center and swim complex',
-      'Slaughter Creek Trail',
-      'The Veloway cycling loop',
-      'Grey Rock Golf Club',
-    ],
-  },
-  {
-    slug: 'buda-baby-gear-rental',
-    name: 'Buda',
-    title: 'Baby Gear Rental in Buda, TX (South of Austin)',
-    description:
-      'Rent baby gear in Buda, TX. Cribs, strollers, car seats delivered to your door. Trusted BabyQuip provider serving Buda and south Austin families.',
-    heroHeading: 'Baby Gear Rental in Buda, TX',
-    heroSubheading:
-      'Visiting Buda with your little one? We deliver clean baby gear straight to you.',
-    content: [
-      'Buda is a fast-growing community just south of Austin along I-35, and it has become a popular home base for families visiting the Austin area. With its small-town charm, affordable vacation rentals, and proximity to both Austin and San Marcos, Buda is a smart choice for families who want a quieter setting without being far from the action. Austin Baby Rentals delivers cribs, strollers, car seats, and baby gear throughout Buda.',
-      'Families love Buda for its relaxed pace and surprisingly fun local attractions. The Buda City Park has a great playground and splash pad, perfect for hot Texas afternoons. Downtown Buda has a handful of charming shops and restaurants along Main Street, and the Cabela\'s on the south end of town is practically a family outing on its own with its aquariums and wildlife displays. The famous Texas Pie Company is a must-stop for families with a sweet tooth.',
-      'Visiting family in Buda? Ask whether there is room for a crib in the guest bedroom. Check delivery options using the full street address and reserve in advance if your first night falls on a busy weekend.',
-      'As a local BabyQuip provider, we are happy to extend our delivery range to Buda because we know how much families appreciate it. All of our gear meets current safety standards and is thoroughly cleaned between every rental. Whether you are in Buda for a weekend or a month, we have you covered.',
-    ],
-    highlights: [
-      'Small-town feel with quick access to Austin via I-35',
-      'Buda City Park splash pad and playground for toddlers',
-      'Charming downtown Main Street with local shops and restaurants',
-      'Affordable vacation rentals and spacious family homes',
-      'Close to San Marcos outlets and Wimberley for day trips',
-    ],
-    nearbyAttractions: [
-      'Buda City Park and splash pad',
-      'Texas Pie Company',
-      'Cabela\'s wildlife displays',
-      'Downtown Buda Main Street',
-      'San Marcos Premium Outlets (short drive)',
-    ],
-  },
-  {
-    slug: 'south-austin-baby-gear-rental',
-    name: 'South Austin',
-    title: 'Baby Gear Rental in South Austin, TX',
-    description:
-      'Baby gear rental in South Austin. Cribs, strollers, car seats delivered to your Airbnb, hotel, or home. Local BabyQuip provider. Book online.',
-    heroHeading: 'Baby Gear Rental in South Austin',
-    heroSubheading:
-      'Exploring south Austin with a baby? We bring the gear to you so you can enjoy the ride.',
-    content: [
-      'South Austin is the soul of "Keep Austin Weird." From the funky shops on South Lamar to the legendary food trucks on South First Street, the south side has a personality all its own. It is also one of the most family-friendly parts of the city, with incredible parks, neighborhood pools, relaxed restaurants with big patios, and a community that genuinely welcomes kids everywhere. Austin Baby Rentals delivers cribs, strollers, car seats, and all the baby essentials throughout south Austin.',
-      'If you are dividing time between a family home in South Austin and outings near South Lamar, a lightweight stroller is easier to move between cars. For a day in the yard, ask your host about a hose and outdoor space before booking a water table.',
-      'Staying near South Lamar, Manchaca Road, Slaughter Lane or William Cannon? Enter the exact address and dates on BabyQuip for your delivery window and charge. Local pickup is another option.',
-      'Austin Baby Rentals is a local BabyQuip provider run by a south Austin mom who lives this life every day. We know the best playgrounds, the most patient servers, and the easiest places to navigate with a stroller. When you rent from us, you are not just getting gear. You are getting a neighbor who wants your family to love Austin as much as we do.',
-    ],
-    highlights: [
-      'The heart of "Keep Austin Weird" with family-friendly restaurants and shops everywhere',
-      'Huge selection of Airbnbs and vacation rentals throughout the south side',
-      'Home to Alamo Drafthouse, Torchy\'s Tacos, and dozens of food trucks',
-      'Great parks including Mary Moore Searight and Garrison District Park',
-      'Easy access to Zilker Park, Barton Springs, and Lady Bird Lake from any south Austin neighborhood',
-    ],
-    nearbyAttractions: [
-      'South Lamar corridor restaurants and shops',
-      'South First Street food trucks',
-      'Mary Moore Searight Metropolitan Park',
-      'Alamo Drafthouse Cinema South Lamar',
-      'Moontower Cider Company',
-    ],
-  },
+{
+  slug:N('downtown-austin'), name:'Downtown Austin',
+  title:'Baby Gear Rental in Downtown Austin | Hotel Crib Delivery',
+  description:'Rent a crib, stroller, or car seat for a downtown Austin hotel or condo. See prices, hotel delivery tips, and stroller-friendly stops nearby.',
+  h1:'Baby gear rental in Downtown Austin',
+  lede:'Get a crib, stroller, or high chair delivered to your downtown hotel or condo.',
+  delivery:['Ask the bell desk whether it can hold a crib before check-in.','Give Teresa the hotel name and the name on the room.','For a condo, send the loading zone, the gate code, and the elevator rules.','If you are renting a car at the airport, plan a separate car seat handoff there.'],
+  outings:['[Waterloo Park](https://waterloogreenway.org/visit/) has a children’s playground, restrooms, and accessible trails.','[Austin Central Library](https://library.austintexas.gov/central-library) is free and runs storytimes.','The Lady Bird Lake trail runs along the south edge of downtown.','Staying at a hotel? [Compare crib policies](/blog/best-austin-hotels-families-babies) before you rent one.'],
+  items:['guava-lotus-travel-crib','portable-bassinett','lightweightstroller','slumberpod-portable-privacy-pod'], review:'condo', near:['south-congress','east-austin','zilker'],
+},
+{
+  slug:N('south-congress'), name:'South Congress',
+  title:'Baby Gear Rental on South Congress (SoCo), Austin TX',
+  description:'Rent a stroller, crib, or high chair for a South Congress hotel or vacation rental in Austin. See prices and family-friendly stops.',
+  h1:'Baby gear rental on South Congress',
+  lede:'Get a stroller for the avenue and a crib for your SoCo hotel or vacation rental.',
+  delivery:['Many addresses have a front house and a back unit. Tell Teresa which one is yours.','Street parking fills up on weekends, so mention a driveway or alley if there is one.','Ask a small hotel about elevators and storage before you choose a full-size crib.'],
+  outings:['[Jo’s Coffee](https://www.joscoffee.com/) at 1300 South Congress has the “I love you so much” wall.','[Perla’s](https://perlasaustin.com/) at 1400 South Congress has a shaded patio. Go early with a toddler.','Sidewalks get crowded on weekend afternoons, so a narrow stroller is easier than a double.'],
+  items:['urbini-umbrella-stroller','lightweightstroller','guava-lotus-travel-crib','boosterchair'], review:'hotel-room', near:['downtown-austin','zilker','south-austin'],
+},
+{
+  slug:N('zilker'), name:'Zilker',
+  title:'Baby Gear Rental Near Zilker Park, Austin TX',
+  description:'Rent a stroller, wagon, crib, or shade for a stay near Zilker Park. See prices, stroller rules, and what is open for small kids.',
+  h1:'Baby gear rental near Zilker Park',
+  lede:'Rent a stroller for the park and a crib for your house in Zilker or Barton Hills.',
+  delivery:['Many houses here have guest cottages behind them. Send a photo of the entrance.','Streets around the park close for big events, so agree on an earlier delivery window that week.','If the house is up a hill, ask about steps from the driveway.'],
+  outings:['[Austin Nature & Science Center](https://www.austintexas.gov/parks/locations/austin-nature-science-center) is open every day.','[Zilker Botanical Garden](https://www.austintexas.gov/parks/locations/zilker-botanical-garden) is free for ages 2 and under. Some paths have stone steps.','The [Zilker Eagle train](https://www.zilkertrain.org/plan-your-visit/) runs Friday to Tuesday. You leave the stroller at the depot.','[Barton Springs Pool](https://www.austintexas.gov/services/visit-barton-springs-pool) closes on Thursdays from 9 a.m. to 7 p.m. for cleaning.','Coming for the festival? Read [ACL Fest with kids](/blog/acl-festival-with-kids-parent-guide).'],
+  items:['lightweightstroller','bobdoublejoggingstroller','folding-wagon','fullsizecribwithlinens'], review:'loren', near:['rollingwood','south-congress','downtown-austin'],
+},
+{
+  slug:N('east-austin'), name:'East Austin',
+  title:'Baby Gear Rental in East Austin, TX | Airbnb Delivery',
+  description:'Rent a crib, high chair, or stroller for an East Austin Airbnb or a stay near Mueller. See prices, delivery tips, and family stops.',
+  h1:'Baby gear rental in East Austin',
+  lede:'Get a crib and high chair delivered to your East Austin Airbnb or a home near Mueller.',
+  delivery:['Tell Teresa whether you are in a house, a back unit, or an apartment building.','For an apartment, check whether reception accepts large items.','Newer townhomes often have three floors. Mention which one the crib goes on.'],
+  outings:['[Thinkery](https://thinkeryaustin.org/visit-us/) at Mueller is a hands-on children’s museum.','[Boggy Creek Farm](https://www.boggycreekfarm.com/) opens its farmstand Wednesday to Saturday mornings.','[Cenote](https://www.cenoteaustin.com/home/) on East 7th Street serves coffee and breakfast.','[Meanwhile](https://www.meanwhilebeer.com/about), farther southeast, has a playground beside its beer garden.'],
+  items:['fullsizecribwithlinens','fullsizehighchair','urbini-umbrella-stroller','monitor'], review:'crib-zena', near:['downtown-austin','south-congress','south-austin'],
+},
+{
+  slug:N('south-austin'), name:'South Austin',
+  title:'Baby Gear Rental in South Austin, TX',
+  description:'Rent cribs, high chairs, toys, and car seats for a South Austin Airbnb or family home. Compare prices, delivery, and local pickup.',
+  h1:'Baby gear rental in South Austin',
+  lede:'Teresa’s BabyQuip shop is based in South Austin. Choose delivery, or pick up your gear with no delivery charge.',
+  delivery:['Local pickup can save you the delivery fee. The exact address comes after your booking is confirmed.','Ask Teresa whether a full-size crib or high chair fits in your car.','If you are splitting the trip between two homes, tell her both addresses.'],
+  outings:['The [Lady Bird Johnson Wildflower Center](https://www.wildflower.org/visit) is free for ages 2 and under.','The [SFC Farmers’ Market in Sunset Valley](https://sustainablefoodcenter.org/farmers-markets-support/sfc-farmers-markets/) runs on Saturday mornings.','South Congress and Zilker Park are both short drives north.'],
+  items:['graco-pack-n-play-portable-playard-crib','fullsizehighchair','lightweightstroller','graco-slimfit-3-in-1-car-seat'], review:'two-stops', near:['circle-c','south-congress','buda'],
+},
+{
+  slug:N('barton-creek'), name:'Barton Creek',
+  title:'Baby Gear Rental in Barton Creek, Austin | Resort & Home',
+  description:'Rent a crib, high chair, or stroller for a resort stay or family home in Barton Creek, Austin. See prices and gate delivery tips.',
+  h1:'Baby gear rental in Barton Creek',
+  lede:'Get a crib, high chair, or stroller delivered to your resort room or family home in Barton Creek.',
+  delivery:['For a gated street, add Teresa’s delivery to the guest list and send her the code.','At the Omni Barton Creek Resort, ask the front desk about its own cribs and how it receives deliveries.','For a family gathering, choose one house for the high chair and toys so everyone can share them.'],
+  outings:['[Wild Basin](https://www.stedwards.edu/academics/centers-institutes-arts/wild-basin/visit) is free on weekdays. Weekends need a reservation. Bring a baby carrier for the trails.','Zilker Park and the nature center are a short drive east.','Trails on the Barton Creek Greenbelt are rocky, so leave the stroller at home.'],
+  items:['fullsizecribwithlinens','stokke-adjustable-ergonomic-tripp-trapp-high-chair','uppababy-cruz-stroller-not-available-for-same-day-orders','monitor'], review:'wedding', near:['westlake-hills','rollingwood','bee-cave'],
+},
+{
+  slug:N('westlake-hills'), name:'Westlake Hills',
+  title:'Baby Gear Rental in Westlake Hills, TX | Near Austin',
+  description:'Rent cribs, high chairs, and car seats for a visit to family in Westlake Hills. See prices and delivery tips for hills and gates.',
+  h1:'Baby gear rental in Westlake Hills',
+  lede:'Set up a grandparent’s house or vacation rental in Westlake Hills with a crib, a high chair, and toys.',
+  delivery:['Mention a steep or narrow driveway, so Teresa knows where to park.','Send gate codes and the floor where the crib will go.','Homes on a slope often have stairs inside. Ask about [baby gates](/gear#comfort-safety).'],
+  outings:['[Wild Basin](https://www.stedwards.edu/academics/centers-institutes-arts/wild-basin/visit) is free on weekdays. Weekends need a reservation.','Zilker Park is a short drive east for playgrounds and the nature center.','Bring a baby carrier for hilly trails.'],
+  items:['fullsizecribwithlinens','fullsizehighchair','graco-extend2fit-convertible-car-seat','monitor'], review:'shannon', near:['rollingwood','barton-creek','tarrytown'],
+},
+{
+  slug:N('rollingwood'), name:'Rollingwood',
+  title:'Baby Gear Rental in Rollingwood, TX | Near Zilker Park',
+  description:'Rent a crib, high chair, or stroller for a family visit in Rollingwood, next to Zilker Park. See prices and what to arrange.',
+  h1:'Baby gear rental in Rollingwood',
+  lede:'Get a crib and high chair for a family visit in Rollingwood, a few minutes from Zilker Park.',
+  delivery:['If a neighbor or grandparent will receive the gear, send Teresa their name and number through BabyQuip.','Choose a delivery window away from the MoPac rush hour.','Measure the guest room if you want a full-size crib beside a queen bed.'],
+  outings:['[Austin Nature & Science Center](https://www.austintexas.gov/parks/locations/austin-nature-science-center) is close by on Stratford Drive, and it has free parking under MoPac.','[Zilker Botanical Garden](https://www.austintexas.gov/parks/locations/zilker-botanical-garden) is free for ages 2 and under.'],
+  items:['graco-pack-n-play-portable-playard-crib','fullsizehighchair','lightweightstroller','hatch-rest-sound-machine-night-light-and-time-to-rise'], review:'tim', near:['zilker','westlake-hills','barton-creek'],
+},
+{
+  slug:N('tarrytown'), name:'Tarrytown',
+  title:'Baby Gear Rental in Tarrytown, Austin TX',
+  description:'Rent a crib, stroller, or high chair for a home or guest cottage in Tarrytown, Austin. See prices, delivery tips, and lake stops.',
+  h1:'Baby gear rental in Tarrytown',
+  lede:'Get a crib, stroller, or high chair for a family home or guest cottage in Tarrytown.',
+  delivery:['Many homes have a garage apartment. Tell Teresa if there are outside stairs.','Say whether the gear goes to the main house or the cottage.','For a first birthday or holiday meal, book the high chair early. The three-day minimum still applies.'],
+  outings:['[Hula Hut](https://www.hulahut.com/locations/austin/) on Lake Austin Boulevard has water views.','[Deep Eddy Pool](https://www.austintexas.gov/parks/locations/deep-eddy-pool) was closed for maintenance in December 2026, so check its page first.','Downtown and Zilker Park are both short drives.'],
+  items:['fullsizecribwithlinens','lightweightstroller','fullsizehighchair','portable-bassinett'], review:'grandson', near:['westlake-hills','downtown-austin','zilker'],
+},
+{
+  slug:N('circle-c'), name:'Circle C',
+  title:'Baby Gear Rental in Circle C Ranch, Austin TX',
+  description:'Rent a crib, high chair, toys, or car seat for grandchildren visiting Circle C in southwest Austin. See prices and nearby stops.',
+  h1:'Baby gear rental in Circle C Ranch',
+  lede:'Get your Circle C home ready for visiting grandchildren without buying anything.',
+  delivery:['Local pickup may suit you if you live nearby and have room in the car.','Set the crib up in the guest room before the family arrives from the airport.','If you are collecting them, rent the [car seat](/car-seat-rental-austin) a day early so you have time to install it.'],
+  outings:['The [Lady Bird Johnson Wildflower Center](https://www.wildflower.org/visit) is close by and free for ages 2 and under.','Circle C pools are for residents. [Register your guests](https://circlecranch.com/non-resident-guest-policies/) before you go.','The [Veloway](https://www.austintexas.gov/parks/locations/veloway) is for bikes and skates only, so take the stroller somewhere else.'],
+  items:['graco-pack-n-play-portable-playard-crib','fullsizehighchair','lightweightstroller','graco-extend2fit-convertible-car-seat'], review:'shannon', near:['south-austin','buda','barton-creek'],
+},
+{
+  slug:N('bee-cave'), name:'Bee Cave',
+  title:'Baby Gear Rental in Bee Cave, TX | Near Lake Travis',
+  description:'Rent cribs, baby gates, high chairs, and car seats for a stay in Bee Cave or near Lake Travis. See prices and what to ask your host.',
+  h1:'Baby gear rental in Bee Cave',
+  lede:'Get cribs, gates, and high chairs for a home in Bee Cave or a lake house nearby.',
+  delivery:['Delivery depends on the address, so check yours on BabyQuip before you book.','Send gate codes and any note about where a car can turn around.','For a house with stairs or a pool, look at the [Babyproof the Rental package](/packages).'],
+  outings:['[Bee Cave Central Park](https://www.beecavetexas.gov/government/departments/parks_public_works/index.php) has a playscape and a pavilion.','Staying on the water? Read [what to rent for Lake Travis](/blog/lake-travis-baby-gear-rental).'],
+  items:['fullsizecribwithlinens','fullsizehighchair','graco-slimfit-3-in-1-car-seat','monitor'], review:'airbnb-crib', near:['barton-creek','westlake-hills','rollingwood'],
+},
+{
+  slug:N('buda'), name:'Buda',
+  title:'Baby Gear Rental in Buda, TX | South of Austin',
+  description:'Rent a crib, high chair, or car seat for a family visit in Buda, Texas. See prices, and compare delivery with local pickup.',
+  h1:'Baby gear rental in Buda, Texas',
+  lede:'Get a crib, high chair, or car seat for a visit with family in Buda.',
+  delivery:['Delivery costs depend on the distance. Enter your full Buda address on BabyQuip to see yours.','Compare that with self-pickup, which has no delivery charge.','I-35 slows down at rush hour, so choose a midday window.'],
+  outings:['[Texas Pie Company](https://texaspiecompany.com/pages/about-us) is one town south, in Kyle.','The [Lady Bird Johnson Wildflower Center](https://www.wildflower.org/visit) is on the way into Austin.','Most Austin stops are a highway drive away, so plan them around a car nap.'],
+  items:['graco-pack-n-play-portable-playard-crib','fullsizehighchair','graco-slimfit-3-in-1-car-seat','lightweightstroller'], review:'tim', near:['south-austin','circle-c'],
+},
 ];
-
-export function getNeighborhoodBySlug(slug: string): Neighborhood | undefined {
-  return NEIGHBORHOODS.find((n) => n.slug === slug);
-}
+export const getNeighborhoodBySlug = (slug: string) => NEIGHBORHOODS.find(n => n.slug === slug);
+export const near = (n: Neighborhood) => n.near.map(k => getNeighborhoodBySlug(N(k))!);
